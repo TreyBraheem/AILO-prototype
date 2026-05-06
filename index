@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AILO 2.0 — AI Loan Operating System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── THEME TOKENS ─── */
+:root {
+  --accent: #fcdd06;
+  --accent-dim: rgba(252,221,6,0.12);
+  --accent-border: rgba(252,221,6,0.3);
+  --success: #10b981; --success-dim: rgba(16,185,129,0.13);
+  --warning: #f59e0b; --warning-dim: rgba(245,158,11,0.13);
+  --danger: #ef4444;  --danger-dim: rgba(239,68,68,0.13);
+  --info: #60a5fa;    --info-dim: rgba(96,165,250,0.11);
+  --ob: #2563eb;      --ob-dim: rgba(37,99,235,0.13);
+  --font: 'Inter', -apple-system, sans-serif;
+  --sidebar-w: 220px;
+  --radius: 10px;
+  --trans: 0.18s ease;
+}
+
+/* DARK THEME */
+body.dark {
+  --bg: #111827;
+  --bg-sidebar: #172135;
+  --bg-card: #1c2536;
+  --bg-deep: #151d2e;
+  --bg-hover: #1e2d42;
+  --txt: #f3f4f6;
+  --txt2: #9ca3af;
+  --txt3: #6b7280;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.04);
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+/* LIGHT THEME */
+body.light {
+  --bg: #f0f2f5;
+  --bg-sidebar: #172135;
+  --bg-card: #ffffff;
+  --bg-deep: #f8f9fb;
+  --bg-hover: #f3f4f6;
+  --txt: #1f2937;
+  --txt2: #4b5563;
+  --txt3: #9ca3af;
+  --border: #e5e7eb;
+  --border2: #f3f4f6;
+  --shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: var(--font); background: var(--bg); color: var(--txt); font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; transition: background var(--trans), color var(--trans); }
+
+/* ── LAYOUT ── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+.sidebar { width: var(--sidebar-w); background: var(--bg-sidebar); display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; z-index: 10; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.topbar { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; box-shadow: var(--shadow); transition: background var(--trans); }
+.content { flex: 1; overflow-y: auto; padding: 20px 22px; }
+
+/* ── SIDEBAR ── */
+.sb-logo { padding: 18px 14px 14px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sb-mark { width: 34px; height: 34px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #172135; flex-shrink: 0; }
+.sb-name { font-size: 0.75rem; font-weight: 700; color: #f3f4f6; }
+.sb-sub  { font-size: 0.6rem; color: #6b7280; }
+.nav-sec { font-size: 0.6rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.07em; padding: 14px 14px 5px; }
+.nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 12px; margin: 1px 7px; border-radius: 7px; cursor: pointer; color: #9ca3af; font-size: 0.78rem; font-weight: 500; transition: all var(--trans); background: none; border: none; width: calc(100% - 14px); text-align: left; font-family: var(--font); }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: #f3f4f6; }
+.nav-item.active { background: #111827; color: #f3f4f6; }
+.nav-item.active .ni { color: var(--accent); }
+.ni { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.75; }
+.nav-item.active .ni { opacity: 1; }
+.nb { margin-left: auto; background: var(--accent); color: #172135; font-size: 0.58rem; font-weight: 700; padding: 2px 5px; border-radius: 8px; }
+.nb-red { background: var(--danger); color: #fff; }
+.sb-footer { margin-top: auto; padding: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+.user-row { display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 7px; border-radius: 7px; transition: background var(--trans); }
+.user-row:hover { background: rgba(255,255,255,0.06); }
+.uav { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: #172135; flex-shrink: 0; }
+.uname { font-size: 0.75rem; font-weight: 600; color: #f3f4f6; }
+.uemail { font-size: 0.62rem; color: #6b7280; }
+
+/* ── TOPBAR ── */
+.tb-title { font-size: 1.1rem; font-weight: 700; color: var(--txt); }
+.tb-sub   { font-size: 0.7rem; color: var(--txt3); margin-top: 1px; }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 7px; font-size: 0.74rem; font-weight: 600; cursor: pointer; border: none; font-family: var(--font); transition: all var(--trans); white-space: nowrap; }
+.btn-gold  { background: var(--accent); color: #172135; }
+.btn-gold:hover { background: #ffe44d; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--txt2); }
+.btn-ghost:hover { border-color: rgba(252,221,6,0.4); color: var(--txt); }
+.btn-ob  { background: var(--ob-dim); border: 1px solid rgba(37,99,235,0.35); color: #93c5fd; }
+.btn-ob:hover { background: rgba(37,99,235,0.25); }
+.btn-sm { padding: 4px 9px; font-size: 0.68rem; }
+.btn-danger { background: var(--danger-dim); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+
+/* THEME TOGGLE */
+.theme-toggle { background: none; border: 1px solid rgba(255,255,255,0.15); color: #9ca3af; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--trans); }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+body.light .theme-toggle { border-color: var(--border); color: var(--txt3); }
+
+/* ── SCREEN SWITCHING ── */
+.screen { display: none; flex-direction: column; height: 100%; }
+.screen.active { display: flex; }
+
+/* ── SHARED COMPONENTS ── */
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); transition: background var(--trans), border-color var(--trans); }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 0.82rem; font-weight: 700; color: var(--txt); }
+.card-sub { font-size: 0.68rem; color: var(--txt3); margin-top: 2px; }
+
+.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 4px; }
+.badge-green  { background: var(--success-dim); color: var(--success); border: 1px solid rgba(16,185,129,0.25); }
+.badge-yellow { background: var(--accent-dim);   color: var(--accent);   border: 1px solid var(--accent-border); }
+.badge-blue   { background: var(--info-dim);      color: var(--info);     border: 1px solid rgba(96,165,250,0.25); }
+.badge-purple { background: rgba(167,139,250,0.12); color: #a78bfa; border: 1px solid rgba(167,139,250,0.25); }
+.badge-orange { background: rgba(249,115,22,0.12); color: #f97316; border: 1px solid rgba(249,115,22,0.25); }
+.badge-red    { background: var(--danger-dim); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.badge-ob     { background: var(--ob-dim); color: #93c5fd; border: 1px solid rgba(37,99,235,0.3); }
+.badge-trid   { background: var(--warning-dim); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-action { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); font-size: 0.65rem; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; box-shadow: var(--shadow); }
+.kpi-lbl { font-size: 0.68rem; color: var(--txt3); font-weight: 500; }
+.kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--txt); line-height: 1.15; margin: 3px 0 7px; }
+.kpi-unit { font-size: 0.8rem; color: var(--txt3); font-weight: 500; }
+.kpi-bar  { height: 4px; background: var(--bg-deep); border-radius: 2px; overflow: hidden; }
+.kpi-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+
+.action-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--bg-deep); border: 1px solid var(--border2); border-radius: 8px; }
+.aicon { width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.atext { flex: 1; min-width: 0; }
+.atitle { font-size: 0.78rem; font-weight: 600; color: var(--txt); }
+.asub   { font-size: 0.68rem; color: var(--txt3); margin-top: 2px; line-height: 1.45; }
+
+.gate-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; font-size: 0.75rem; }
+.gate-icon { font-size: 16px; flex-shrink: 0; }
+.gate-txt { flex: 1; color: var(--txt2); }
+.gate-txt strong { color: var(--txt); }
+.gate-btn { padding: 5px 12px; border-radius: 6px; background: var(--danger); color: #fff; font-size: 0.68rem; font-weight: 700; border: none; cursor: pointer; font-family: var(--font); flex-shrink: 0; }
+
+/* AI COMPANION CALLOUT */
+.ai-brief { background: linear-gradient(135deg, var(--accent-dim), transparent); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 13px 16px; display: flex; gap: 10px; margin-bottom: 14px; }
+.ai-ava { width: 32px; height: 32px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.ai-tag { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-border); padding: 2px 6px; border-radius: 4px; margin-bottom: 5px; display: inline-block; }
+.ai-body { font-size: 0.78rem; color: var(--txt2); line-height: 1.65; }
+.ai-body strong { color: var(--txt); }
+
+.int-bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: var(--bg-deep); border: 1px solid var(--border2); border-radius: 7px; margin-bottom: 14px; flex-wrap: wrap; }
+.int-lbl { font-size: 0.6rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 3px; }
+.int-live { background: var(--success-dim); color: var(--success); border: 1px solid rgba(16,185,129,0.25); font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.int-mock { background: rgba(255,255,255,0.06); color: var(--txt3); border: 1px solid var(--border); font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+body.light .int-mock { background: var(--bg-hover); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(252,221,6,0.3); border-radius: 3px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.fi { animation: fadeIn 0.25s ease forwards; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+
+/* ════════════════════════════════════════
+   SCREEN 1 — PIPELINE DASHBOARD (CRM STYLE)
+   ════════════════════════════════════════ */
+.phase-blocks { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 14px; }
+.phase-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; cursor: pointer; transition: all var(--trans); position: relative; overflow: hidden; }
+.phase-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.pb-1::before { background: #60a5fa; }
+.pb-2::before { background: #a78bfa; }
+.pb-3::before { background: var(--accent); }
+.pb-4::before { background: var(--success); }
+.pb-5::before { background: #f97316; }
+.phase-block:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); border-color: rgba(252,221,6,0.35); }
+.phase-block.selected { border-color: var(--accent); background: var(--accent-dim); }
+.pb-phase { font-size: 0.6rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.pb-count { font-size: 2rem; font-weight: 800; color: var(--txt); line-height: 1; margin-bottom: 3px; }
+.pb-label { font-size: 0.68rem; color: var(--txt3); }
+.pb-actions { margin-top: 7px; font-size: 0.65rem; font-weight: 700; color: var(--danger); }
+
+/* ACTION QUEUE — HIGH PRIORITY */
+.action-queue { margin-bottom: 14px; }
+.aq-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.aq-title { font-size: 0.8rem; font-weight: 700; color: var(--txt); }
+.aq-list { display: flex; flex-direction: column; gap: 6px; }
+.aq-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--bg-card); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; cursor: pointer; transition: all var(--trans); }
+.aq-item:hover { border-color: rgba(239,68,68,0.6); transform: translateX(2px); }
+.aq-item.warning { border-color: rgba(245,158,11,0.3); }
+.aq-item.warning:hover { border-color: rgba(245,158,11,0.6); }
+.aq-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.aq-borrower { font-size: 0.78rem; font-weight: 700; color: var(--txt); min-width: 130px; }
+.aq-action  { font-size: 0.72rem; color: var(--txt2); flex: 1; }
+.aq-amount  { font-size: 0.72rem; font-weight: 700; color: var(--accent); min-width: 80px; text-align: right; }
+
+/* LOAN LIST (inside phase) */
+.loan-list-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+.llp-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.llp-title { font-size: 0.82rem; font-weight: 700; color: var(--txt); }
+.loan-table { width: 100%; }
+.lt-head { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1fr 80px 90px; padding: 8px 16px; border-bottom: 1px solid var(--border2); }
+.lt-head span { font-size: 0.62rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.05em; }
+.lt-row { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1fr 80px 90px; padding: 9px 16px; border-bottom: 1px solid var(--border2); align-items: center; cursor: pointer; transition: background var(--trans); }
+.lt-row:hover { background: var(--bg-hover); }
+.lt-row:last-child { border-bottom: none; }
+.lt-name { font-size: 0.78rem; font-weight: 600; color: var(--txt); }
+.lt-sub  { font-size: 0.65rem; color: var(--txt3); }
+.lt-amt  { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.lt-cell { font-size: 0.72rem; color: var(--txt2); }
+
+/* DASHBOARD 2-COL */
+.dash-grid { display: grid; grid-template-columns: 1fr 300px; gap: 14px; }
+
+
+/* ════════════════════════════════════════
+   SCREEN 2 — MORNING BRIEF
+   ════════════════════════════════════════ */
+.morning-layout { display: grid; grid-template-columns: 1fr 280px; gap: 14px; }
+
+/* TIME BLOCKS */
+.time-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; transition: all var(--trans); box-shadow: var(--shadow); }
+.time-block.prime { border-left: 3px solid var(--accent); }
+.time-block.protected { border-left: 3px solid var(--success); }
+.time-block.admin { border-left: 3px solid var(--txt3); }
+.tb-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; }
+.tb-time { font-size: 0.72rem; font-weight: 700; color: var(--accent); width: 100px; flex-shrink: 0; }
+.tb-protected .tb-time { color: var(--success); }
+.tb-admin .tb-time { color: var(--txt3); }
+.tb-icon { font-size: 16px; flex-shrink: 0; }
+.tb-info { flex: 1; }
+.tb-name { font-size: 0.78rem; font-weight: 700; color: var(--txt); }
+.tb-desc { font-size: 0.68rem; color: var(--txt3); margin-top: 1px; }
+.tb-expand { color: var(--txt3); font-size: 12px; transition: transform var(--trans); }
+.tb-expand.open { transform: rotate(180deg); }
+.tb-tasks { display: none; border-top: 1px solid var(--border2); padding: 0; }
+.tb-tasks.open { display: block; }
+.tb-task { display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-bottom: 1px solid var(--border2); }
+.tb-task:last-child { border-bottom: none; }
+.tb-check { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border); background: transparent; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all var(--trans); }
+.tb-check.done { background: var(--success); border-color: var(--success); }
+.tb-check.done::after { content: '✓'; font-size: 9px; color: #fff; font-weight: 700; }
+.tb-task-txt { font-size: 0.73rem; color: var(--txt2); flex: 1; }
+.tb-task-txt.done { text-decoration: line-through; color: var(--txt3); }
+.tb-task-badge { font-size: 0.6rem; color: var(--txt3); }
+
+/* PULSE BARS */
+.pulse-row { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+.pulse-lbl { font-size: 0.7rem; font-weight: 600; color: var(--txt2); width: 145px; flex-shrink: 0; }
+.pulse-track { flex: 1; height: 7px; background: var(--bg-deep); border-radius: 3px; overflow: hidden; }
+.pulse-fill { height: 100%; border-radius: 3px; }
+.pulse-pct { font-size: 0.7rem; font-weight: 700; width: 34px; text-align: right; flex-shrink: 0; }
+
+/* CONVERSATION TARGET */
+.conv-target { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.conv-big { font-size: 2.8rem; font-weight: 800; color: var(--txt); line-height: 1; }
+.conv-types { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
+.ct-chip { padding: 4px 9px; border-radius: 5px; font-size: 0.65rem; font-weight: 600; cursor: pointer; transition: all var(--trans); }
+.ct-chip:hover { transform: scale(1.05); }
+
+/* STRIKE MINI */
+.strike-item { padding: 9px 11px; background: var(--bg-deep); border: 1px solid var(--border2); border-radius: 7px; margin-bottom: 6px; cursor: pointer; transition: all var(--trans); }
+.strike-item:hover { border-color: var(--danger); }
+.si-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+.si-name { font-size: 0.75rem; font-weight: 700; color: var(--txt); }
+.si-rate { font-size: 0.78rem; font-weight: 800; color: var(--danger); }
+.si-save { font-size: 0.68rem; color: var(--success); font-weight: 600; }
+
+/* FUNNEL */
+.funnel { display: flex; background: var(--bg-deep); border-radius: 8px; overflow: hidden; }
+.funnel-stage { flex: 1; padding: 10px 6px; text-align: center; border-right: 1px solid var(--border2); }
+.funnel-stage:last-child { border-right: none; }
+.funnel-n { font-size: 1.3rem; font-weight: 800; color: var(--txt); }
+.funnel-l { font-size: 0.6rem; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+
+
+/* ════════════════════════════════════════
+   SCREEN 3 — PLP ENGINE / LOAN DETAIL
+   ════════════════════════════════════════ */
+.plp-layout { display: flex; gap: 14px; height: 100%; min-height: 0; }
+.plp-steps { width: 240px; flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow-y: auto; padding: 12px 10px; }
+.plp-main { flex: 1; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.step-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 7px; cursor: pointer; transition: all var(--trans); }
+.step-row:hover { background: var(--bg-hover); }
+.step-row.active { background: var(--accent-dim); }
+.step-row.done { opacity: 0.6; }
+.step-row.locked { opacity: 0.35; cursor: not-allowed; }
+.sn { width: 23px; height: 23px; border-radius: 50%; background: rgba(255,255,255,0.07); color: var(--txt3); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+body.light .sn { background: var(--bg-hover); }
+.step-row.active .sn { background: var(--accent); color: #172135; }
+.step-row.done .sn { background: var(--success); color: #fff; }
+.sinfo { flex: 1; }
+.sname { font-size: 0.73rem; font-weight: 600; color: var(--txt); line-height: 1.3; }
+.sphase { font-size: 0.6rem; color: var(--txt3); margin-top: 1px; }
+.step-sec-label { font-size: 0.58rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.07em; padding: 10px 8px 4px; }
+
+.ob-panel { background: linear-gradient(135deg, rgba(37,99,235,0.12) 0%, rgba(37,99,235,0.04) 100%); border: 1px solid rgba(37,99,235,0.3); border-radius: var(--radius); padding: 14px 16px; }
+.ob-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.ob-logo { background: var(--ob); color: #fff; font-size: 0.6rem; font-weight: 800; padding: 3px 6px; border-radius: 4px; letter-spacing: 0.03em; }
+.ob-live { display: flex; align-items: center; gap: 4px; font-size: 0.62rem; font-weight: 700; color: var(--success); margin-left: auto; }
+.ob-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+.ob-rates { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-bottom: 10px; }
+.ob-rate { background: rgba(0,0,0,0.15); border: 1px solid rgba(37,99,235,0.2); border-radius: 7px; padding: 9px 10px; cursor: pointer; transition: all var(--trans); }
+body.light .ob-rate { background: var(--bg-hover); }
+.ob-rate:hover { border-color: rgba(37,99,235,0.5); }
+.ob-rate.sel { border-color: var(--accent); background: var(--accent-dim); }
+.ob-rl { font-size: 0.6rem; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.05em; }
+.ob-rv { font-size: 1rem; font-weight: 800; color: var(--txt); margin: 2px 0 1px; }
+.ob-rs { font-size: 0.62rem; color: var(--txt3); }
+.ob-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ob-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 5px; font-size: 0.68rem; font-weight: 600; background: var(--ob-dim); color: #93c5fd; border: 1px solid rgba(37,99,235,0.3); cursor: pointer; transition: all var(--trans); }
+.ob-chip:hover { background: rgba(37,99,235,0.25); }
+
+.comp-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.trid-chip { display: flex; align-items: center; gap: 8px; background: var(--warning-dim); border: 1px solid rgba(245,158,11,0.3); border-radius: 7px; padding: 8px 12px; margin-bottom: 10px; }
+.trid-clock { font-size: 1.2rem; font-weight: 800; color: #fbbf24; font-variant-numeric: tabular-nums; }
+.comp-check { display: flex; align-items: center; gap: 7px; font-size: 0.71rem; color: var(--txt2); margin-bottom: 5px; }
+.cdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+
+/* ════════════════════════════════════════
+   SCREEN 4 — OB / MARKET INTEL
+   ════════════════════════════════════════ */
+.ob-page-layout { display: grid; grid-template-columns: 1fr 320px; gap: 14px; }
+.input-field { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.78rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; transition: border-color var(--trans); }
+.input-field:focus { border-color: var(--accent); }
+.select-field { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; cursor: pointer; }
+.form-label { font-size: 0.65rem; font-weight: 600; color: var(--txt3); margin-bottom: 4px; }
+.form-group { margin-bottom: 10px; }
+.rate-chart-svg { width: 100%; height: 70px; }
+
+
+/* ════════════════════════════════════════
+   SCREEN 5 — BORROWER INTAKE / POS
+   ════════════════════════════════════════ */
+.pos-screen { background: var(--bg); min-height: 100%; padding: 0; }
+.pos-header { background: #172135; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+.pos-logo { display: flex; align-items: center; gap: 8px; }
+.pos-step-bar { display: flex; gap: 0; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+.pos-step { padding: 5px 14px; font-size: 0.65rem; font-weight: 600; color: #9ca3af; transition: all var(--trans); }
+.pos-step.active { background: var(--accent); color: #172135; }
+.pos-step.done { background: rgba(16,185,129,0.2); color: var(--success); }
+.pos-body { max-width: 640px; margin: 0 auto; padding: 30px 20px; }
+.pos-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px; box-shadow: var(--shadow); }
+.pos-step-label { font-size: 0.65rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+.pos-title { font-size: 1.3rem; font-weight: 800; color: var(--txt); margin-bottom: 6px; line-height: 1.25; }
+.pos-sub { font-size: 0.8rem; color: var(--txt3); margin-bottom: 24px; line-height: 1.6; }
+.pos-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pos-label { font-size: 0.7rem; font-weight: 600; color: var(--txt2); margin-bottom: 5px; }
+.pos-input { background: var(--bg-deep); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 13px; font-size: 0.85rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; transition: border-color var(--trans); }
+.pos-input:focus { border-color: var(--accent); }
+.pos-select { background: var(--bg-deep); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 13px; font-size: 0.85rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; cursor: pointer; }
+.pos-progress { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 24px; }
+.pos-progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+.pos-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.pos-option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pos-option { border: 2px solid var(--border); border-radius: 9px; padding: 14px 16px; cursor: pointer; transition: all var(--trans); text-align: center; }
+.pos-option:hover { border-color: var(--accent); background: var(--accent-dim); }
+.pos-option.sel { border-color: var(--accent); background: var(--accent-dim); }
+.pos-option-icon { font-size: 22px; margin-bottom: 6px; }
+.pos-option-label { font-size: 0.78rem; font-weight: 700; color: var(--txt); }
+.pos-option-sub { font-size: 0.65rem; color: var(--txt3); margin-top: 2px; }
+.pos-tcpa { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 0.72rem; color: var(--txt3); line-height: 1.6; }
+.pos-tcpa a { color: var(--accent); text-decoration: underline; }
+.pos-check-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
+.pos-cb { width: 16px; height: 16px; border: 1.5px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 1px; cursor: pointer; transition: all var(--trans); display: flex; align-items: center; justify-content: center; }
+.pos-cb.checked { background: var(--accent); border-color: var(--accent); }
+.pos-cb.checked::after { content: '✓'; font-size: 9px; color: #172135; font-weight: 800; }
+.pos-trust { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 14px; background: var(--success-dim); border: 1px solid rgba(16,185,129,0.25); border-radius: 7px; font-size: 0.7rem; color: var(--txt3); }
+.trust-dots { display: flex; gap: 3px; margin-left: auto; }
+.trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+
+/* MODALS */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); animation: fadeIn 0.22s ease; }
+.mh { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; }
+.mt { font-size: 0.9rem; font-weight: 700; color: var(--txt); }
+.ms { font-size: 0.68rem; color: var(--txt3); margin-top: 2px; }
+.mx { background: none; border: none; color: var(--txt3); cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 5px; border-radius: 4px; }
+.mx:hover { color: var(--txt); }
+.mb { padding: 16px 20px; }
+.mf { padding: 12px 20px 16px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); }
+
+/* BORROWER LOOKUP DROPDOWN */
+.borrower-select { background: var(--bg-deep); border: 1.5px solid var(--accent-border); border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; cursor: pointer; margin-bottom: 12px; }
+.borrower-select option { background: var(--bg-card); }
+</style>
+</head>
+<body class="dark">
+
+<div class="app">
+  <!-- ─── SIDEBAR ─── -->
+  <nav class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-mark">LA</div>
+      <div><div class="sb-name">The Loan Atlas</div><div class="sb-sub">AILO 2.0</div></div>
+    </div>
+
+    <div class="nav-sec">Main</div>
+    <button class="nav-item active" onclick="go('pipeline')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" onclick="go('morning')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1M12.7 3.3l-1 1M4.3 11.7l-1 1M12.7 12.7l-1-1M4.3 4.3l-1-1"/></svg>
+      Morning Brief
+    </button>
+    <button class="nav-item" onclick="go('pipeline')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12l3-3 2 2 3-3 2 2 2-2"/></svg>
+      Pipeline
+      <span class="nb">52</span>
+    </button>
+
+    <div class="nav-sec">AILO Modules</div>
+    <button class="nav-item" onclick="go('plp')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="8" height="11" rx="1"/><path d="M6 1h6a1 1 0 011 1v11a1 1 0 01-1 1H6"/><path d="M5 5h5M5 8h3"/></svg>
+      PLP Engine
+      <span class="nb nb-red">3</span>
+    </button>
+    <button class="nav-item" onclick="go('ob')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2.5 2.5"/></svg>
+      Market Intel / OB
+    </button>
+    <button class="nav-item" onclick="go('pos')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M8 5v6"/></svg>
+      Borrower Intake
+    </button>
+    <button class="nav-item">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l1.9 3.8 4.1.6-3 2.9.7 4.1L8 11.4l-3.7 1.9.7-4.1L2 6.4l4.1-.6z"/></svg>
+      Smart Goals
+    </button>
+    <button class="nav-item">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+      AI Coaches
+    </button>
+    <button class="nav-item">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11a6 6 0 0112 0"/><circle cx="8" cy="13" r="1"/></svg>
+      Platinum Marketing
+    </button>
+
+    <div class="nav-sec">System</div>
+    <button class="nav-item">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 100 12"/><path d="M8 5v3l2 2"/></svg>
+      Compliance Shield
+    </button>
+    <button class="nav-item">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4"/><path d="M10 10l4 4"/></svg>
+      Settings
+    </button>
+
+    <div class="sb-footer">
+      <div class="user-row">
+        <div class="uav">TB</div>
+        <div><div class="uname">Trey Braheem ✓</div><div class="uemail">trey.braheem@th...</div></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── MAIN ─── -->
+  <div class="main">
+
+    <!-- ══════════════════ PIPELINE / DASHBOARD ══════════════════ -->
+    <div id="s-pipeline" class="screen active">
+      <div class="topbar">
+        <div><div class="tb-title">AI Loan Pipeline</div><div class="tb-sub">52 active files · PLP Engine</div></div>
+        <div class="tb-right">
+          <div class="int-bar" style="margin:0;padding:5px 10px">
+            <span class="int-live">● OB Live</span>
+            <span class="int-live">● TRID Active</span>
+            <span class="int-mock">○ Encompass</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="go('pos')">+ New Intake</button>
+          <button class="btn btn-gold btn-sm" onclick="show('modal-newloan')">+ New File</button>
+          <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="content fi">
+
+        <!-- AI Companion Brief -->
+        <div class="ai-brief">
+          <div class="ai-ava">🤖</div>
+          <div>
+            <div class="ai-tag">✦ AI Companion</div>
+            <div class="ai-body"><strong>Good morning, Trey.</strong> You have 52 active files. <strong>3 actions required now:</strong> Williams rate lock approval, Johnson TRID window (2h 14m), Chen LE delivery today. OB shows +12bps overnight — <strong>3 strike rate clients are ready to call.</strong> Today's hourly rate target: $2,140.</div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-lbl">Active Pipeline</div><div class="kpi-val">$42.3<span class="kpi-unit">M</span></div><div class="kpi-bar"><div class="kpi-fill" style="width:68%;background:#60a5fa"></div></div></div>
+          <div class="kpi"><div class="kpi-lbl">Loans This Month</div><div class="kpi-val">7</div><div class="kpi-bar"><div class="kpi-fill" style="width:58%;background:var(--success)"></div></div></div>
+          <div class="kpi"><div class="kpi-lbl">Hourly Rate</div><div class="kpi-val">$2,140<span class="kpi-unit">/hr</span></div><div class="kpi-bar"><div class="kpi-fill" style="width:85%"></div></div></div>
+          <div class="kpi"><div class="kpi-lbl">YTD Fundings</div><div class="kpi-val">42<span class="kpi-unit"> / 80</span></div><div class="kpi-bar"><div class="kpi-fill" style="width:52%;background:var(--success)"></div></div></div>
+        </div>
+
+        <!-- ACTION QUEUE -->
+        <div class="action-queue">
+          <div class="aq-header">
+            <div class="aq-title">⚡ Requires Action Now</div>
+            <span class="badge badge-red">3 Urgent</span>
+          </div>
+          <div class="aq-list">
+            <div class="aq-item" onclick="go('plp')">
+              <div class="aq-dot" style="background:var(--danger)"></div>
+              <div class="aq-borrower">Patricia Williams</div>
+              <div class="aq-action">Rate lock approval required — OB recommends LOCK NOW · 78% confidence · $950K</div>
+              <span class="badge badge-red" style="flex-shrink:0">Lock Approval</span>
+              <div class="aq-amount">$950,000</div>
+            </div>
+            <div class="aq-item" onclick="go('plp')">
+              <div class="aq-dot" style="background:var(--warning)"></div>
+              <div class="aq-borrower">Mike & Sara Johnson</div>
+              <div class="aq-action">TRID window closes in 2h 14m — LE must be delivered by 3:00 PM · Awaiting LO review</div>
+              <span class="badge badge-trid" style="flex-shrink:0">TRID ⏱</span>
+              <div class="aq-amount">$1,250,000</div>
+            </div>
+            <div class="aq-item warning" onclick="go('plp')">
+              <div class="aq-dot" style="background:var(--warning)"></div>
+              <div class="aq-borrower">Maria Chen</div>
+              <div class="aq-action">LE delivery required today by 5:00 PM — OB pulled 3 programs · TCA ready · Video script generated</div>
+              <span class="badge badge-trid" style="flex-shrink:0">LE Due</span>
+              <div class="aq-amount">$890,000</div>
+            </div>
+            <div class="aq-item" style="border-color:rgba(249,115,22,0.3)">
+              <div class="aq-dot" style="background:#f97316"></div>
+              <div class="aq-borrower">Andrew &amp; Mei Chen</div>
+              <div class="aq-action">Strike rate triggered — rates dropped 0.625% · Save $487/mo · Call script ready from OB data</div>
+              <span class="badge badge-orange" style="flex-shrink:0">Refi Opp</span>
+              <div class="aq-amount">$845,000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE BLOCKS + LIST -->
+        <div class="card-header" style="margin-bottom:8px">
+          <div class="card-title">Pipeline by Phase</div>
+          <span style="font-size:0.68rem;color:var(--txt3)">Click a phase to expand the loan list</span>
+        </div>
+        <div class="phase-blocks" id="phase-blocks">
+          <div class="phase-block pb-1" onclick="expandPhase(1,this)">
+            <div class="pb-phase">Phase 1</div>
+            <div class="pb-count" style="color:#60a5fa">14</div>
+            <div class="pb-label">Client Intake &amp; Qualification</div>
+            <div class="pb-actions">2 TRID issues</div>
+          </div>
+          <div class="phase-block pb-2" onclick="expandPhase(2,this)">
+            <div class="pb-phase">Phase 2</div>
+            <div class="pb-count" style="color:#a78bfa">11</div>
+            <div class="pb-label">Loan Options &amp; Application</div>
+            <div class="pb-actions" style="color:var(--txt3)">1 LE due today</div>
+          </div>
+          <div class="phase-block pb-3" onclick="expandPhase(3,this)">
+            <div class="pb-phase">Phase 3</div>
+            <div class="pb-count" style="color:var(--accent)">15</div>
+            <div class="pb-label">Processing &amp; Underwriting</div>
+            <div class="pb-actions">1 lock approval</div>
+          </div>
+          <div class="phase-block pb-4" onclick="expandPhase(4,this)">
+            <div class="pb-phase">Phase 4</div>
+            <div class="pb-count" style="color:var(--success)">8</div>
+            <div class="pb-label">Approval &amp; Closing</div>
+            <div class="pb-actions" style="color:var(--txt3)">On track</div>
+          </div>
+          <div class="phase-block pb-5" onclick="expandPhase(5,this)">
+            <div class="pb-phase">Phase 5</div>
+            <div class="pb-count" style="color:#f97316">4</div>
+            <div class="pb-label">Post-Close &amp; Retention</div>
+            <div class="pb-actions" style="color:#f97316">3 refi opps</div>
+          </div>
+        </div>
+
+        <!-- EXPANDED LOAN LIST -->
+        <div id="phase-list-panel" style="display:none" class="loan-list-panel fi">
+          <div class="llp-header">
+            <div class="llp-title" id="llp-title">Phase 1 — Client Intake & Qualification (14 files)</div>
+            <button class="btn btn-ghost btn-sm" onclick="closePhase()">✕ Close</button>
+          </div>
+          <div class="loan-table">
+            <div class="lt-head">
+              <span>Borrower</span><span>Type</span><span>PLP Step</span><span>Amount</span><span>Status</span><span>Action</span>
+            </div>
+            <div id="loan-table-body"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════ MORNING BRIEF ══════════════════ -->
+    <div id="s-morning" class="screen">
+      <div class="topbar">
+        <div><div class="tb-title">Morning Command Center</div><div class="tb-sub">Wednesday, May 6, 2026</div></div>
+        <div class="tb-right">
+          <button class="btn btn-ghost btn-sm">Rebuild My Day</button>
+          <button class="btn btn-gold btn-sm">Start Deep Work</button>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="content fi">
+
+        <!-- AI COMPANION BRIEF -->
+        <div class="ai-brief">
+          <div class="ai-ava">🤖</div>
+          <div>
+            <div class="ai-tag">✦ AI Companion · Morning Brief</div>
+            <div class="ai-body"><strong>Good morning, Trey.</strong> Safety Net at <strong>94%</strong> — two loans from break-even. Target today: <strong>10 revenue conversations</strong>. OB flagged +12bps overnight — 3 strike alerts queued. Prime Time protected 7:15–11:00. Hourly rate tracking at <strong>$2,140</strong> (+8% above SMART goal).</div>
+          </div>
+        </div>
+
+        <div class="morning-layout">
+          <div>
+            <!-- SCHEDULE — CHRONOLOGICAL -->
+            <div class="card-title" style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+              <span>Today's Schedule</span>
+              <span style="font-size:0.65rem;color:var(--txt3)">Click blocks to expand tasks</span>
+            </div>
+
+            <!-- 6:30 AM Pre-Game -->
+            <div class="time-block admin" id="tb0">
+              <div class="tb-row" onclick="toggleBlock(0)">
+                <div class="tb-time" style="color:var(--txt3)">6:30 – 7:15 AM</div>
+                <div class="tb-icon">🌅</div>
+                <div class="tb-info"><div class="tb-name">Pre-Game Routine</div><div class="tb-desc">Morning ritual · Review AI Companion brief · Prep for Prime Time</div></div>
+                <div class="tb-expand" id="te0">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt0">
+                <div class="tb-task"><div class="tb-check done" onclick="toggleCheck(this)"></div><div class="tb-task-txt done">Open AI Companion morning brief</div><div class="tb-task-badge">5 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Review 3 strike rate alerts from OB</div><div class="tb-task-badge">10 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Confirm today's call list from Weekly Call Plan</div><div class="tb-task-badge">5 min</div></div>
+              </div>
+            </div>
+
+            <!-- 7:15 AM Prime Time -->
+            <div class="time-block prime" id="tb1">
+              <div class="tb-row" onclick="toggleBlock(1)">
+                <div class="tb-time">7:15 – 11:00 AM</div>
+                <div class="tb-icon">📞</div>
+                <div class="tb-info"><div class="tb-name">Prime Time Revenue Block</div><div class="tb-desc">10 revenue conversations · Referral partners + strike rate outreach · OB scripts loaded</div></div>
+                <span class="badge badge-yellow" style="flex-shrink:0;margin-right:8px">AI Generated</span>
+                <div class="tb-expand" id="te1">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt1">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Call Andrew &amp; Mei Chen — Strike rate -0.625% · Script ready</div><div class="tb-task-badge">15 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Call Maria Torres (Realtor partner) — Referral follow-up</div><div class="tb-task-badge">15 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Call Robert Park — Strike rate borderline -0.375%</div><div class="tb-task-badge">15 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Pre-approval call: David Martinez (new lead)</div><div class="tb-task-badge">20 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">6 additional referral/database touches from Weekly Call Plan</div><div class="tb-task-badge">90 min</div></div>
+              </div>
+            </div>
+
+            <!-- 11:00 AM Pipeline Actions -->
+            <div class="time-block" id="tb2">
+              <div class="tb-row" onclick="toggleBlock(2)">
+                <div class="tb-time" style="color:#a78bfa">11:00 – 12:00 PM</div>
+                <div class="tb-icon">📋</div>
+                <div class="tb-info"><div class="tb-name">Pipeline + Compliance Actions</div><div class="tb-desc">TRID deadlines · LE reviews · Compliance gates · Processor follow-ups</div></div>
+                <span class="badge badge-red" style="flex-shrink:0;margin-right:8px">2 Urgent</span>
+                <div class="tb-expand" id="te2">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt2">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Review &amp; approve Johnson LE — TRID closes 3:00 PM ⚠</div><div class="tb-task-badge">URGENT</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Review Chen TCA scenarios from OB — Approve LE send</div><div class="tb-task-badge">URGENT</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Follow up on Nguyen document checklist — 2 items missing</div><div class="tb-task-badge">10 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Thompson processor follow-up — needs memo items</div><div class="tb-task-badge">10 min</div></div>
+              </div>
+            </div>
+
+            <!-- 12:00 PM Protected Lunch -->
+            <div class="time-block protected" id="tb3">
+              <div class="tb-row" onclick="toggleBlock(3)">
+                <div class="tb-time" style="color:var(--success)">12:00 – 1:00 PM</div>
+                <div class="tb-icon">🌿</div>
+                <div class="tb-info"><div class="tb-name">Protected Lunch — Time Integrity</div><div class="tb-desc">Non-negotiable · Notifications off · Mindset reset</div></div>
+                <span class="badge badge-green" style="flex-shrink:0;margin-right:8px">Protected</span>
+                <div class="tb-expand" id="te3">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt3">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Step away from screens — physical break required</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Optional: Review mindset prompt from AI Coach</div></div>
+              </div>
+            </div>
+
+            <!-- 1:00 PM Client-Facing -->
+            <div class="time-block" id="tb4">
+              <div class="tb-row" onclick="toggleBlock(4)">
+                <div class="tb-time" style="color:var(--info)">1:00 – 3:00 PM</div>
+                <div class="tb-icon">🤝</div>
+                <div class="tb-info"><div class="tb-name">Client Consultations + Follow-Ups</div><div class="tb-desc">Nguyen 10 AM call · Martinez 2:15 PM · TCA presentations</div></div>
+                <div class="tb-expand" id="te4">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt4">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Nguyen family call — Walk through TCA from OB · 3 loan scenarios</div><div class="tb-task-badge">30 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">David Martinez intake consultation — Corp referral opportunity</div><div class="tb-task-badge">20 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Williams rate lock consultation — Review OB lock recommendation</div><div class="tb-task-badge">15 min</div></div>
+              </div>
+            </div>
+
+            <!-- 3:00 PM Strategic -->
+            <div class="time-block" id="tb5">
+              <div class="tb-row" onclick="toggleBlock(5)">
+                <div class="tb-time" style="color:#f97316">3:00 – 4:00 PM</div>
+                <div class="tb-icon">🧠</div>
+                <div class="tb-info"><div class="tb-name">Strategic Development</div><div class="tb-desc">Partner outreach · Content · Business planning</div></div>
+                <div class="tb-expand" id="te5">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt5">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Martinez corporate HR referral — Draft outreach (AI Companion prepared)</div><div class="tb-task-badge">15 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Realtor re-engagement: co-host buyer event proposal</div><div class="tb-task-badge">15 min</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Approve LinkedIn post on OB rate data (Platinum Marketing)</div><div class="tb-task-badge">5 min</div></div>
+              </div>
+            </div>
+
+            <!-- 4:00 Wind Down -->
+            <div class="time-block admin" id="tb6">
+              <div class="tb-row" onclick="toggleBlock(6)">
+                <div class="tb-time" style="color:var(--txt3)">4:00 – 5:00 PM</div>
+                <div class="tb-icon">📝</div>
+                <div class="tb-info"><div class="tb-name">Wind-Down + EOD Review</div><div class="tb-desc">Admin · Notes · End-of-day check-in · Tomorrow's prep</div></div>
+                <div class="tb-expand" id="te6">▼</div>
+              </div>
+              <div class="tb-tasks" id="tt6">
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Complete end-of-day check-in (3 questions · 2 min)</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Log today's conversations · Update production tracker</div></div>
+                <div class="tb-task"><div class="tb-check" onclick="toggleCheck(this)"></div><div class="tb-task-txt">Review tomorrow's AI Companion plan · Confirm</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT SIDEBAR -->
+          <div>
+            <!-- CONVERSATION TARGET -->
+            <div class="conv-target card" style="margin-bottom:12px">
+              <div class="card-header"><div class="card-title">Today's Target</div></div>
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                <div><div class="conv-big">10</div><div style="font-size:0.65rem;color:var(--txt3)">conversations</div></div>
+                <div style="flex:1;text-align:right"><div style="font-size:1.4rem;font-weight:800;color:#fbbf24">3</div><div style="font-size:0.65rem;color:var(--txt3)">logged today</div></div>
+              </div>
+              <div class="kpi-bar" style="height:6px;margin-bottom:8px"><div class="kpi-fill" style="width:30%;background:#fbbf24"></div></div>
+              <div class="conv-types">
+                <div class="ct-chip badge-blue">Referral (4)</div>
+                <div class="ct-chip badge-green">New Lead (3)</div>
+                <div class="ct-chip badge-purple">Follow-up (2)</div>
+                <div class="ct-chip badge-yellow">Pre-Approval (1)</div>
+              </div>
+            </div>
+
+            <!-- STRIKE RATES -->
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><div class="card-title">🔥 Strike Rate Alerts</div><span class="badge badge-red">3 Live</span></div>
+              <div class="strike-item" onclick="show('modal-strike')">
+                <div class="si-top"><div class="si-name">Andrew &amp; Mei Chen</div><div class="si-rate">-0.625%</div></div>
+                <div style="font-size:0.75rem;color:var(--txt);font-weight:700;margin-bottom:2px">6.875% → 6.250%</div>
+                <div class="si-save">Save $487/mo · $174K lifetime · Script ready</div>
+              </div>
+              <div class="strike-item">
+                <div class="si-top"><div class="si-name">Robert Park</div><div class="si-rate" style="color:var(--warning)">-0.375%</div></div>
+                <div style="font-size:0.75rem;color:var(--txt);font-weight:700;margin-bottom:2px">7.125% → 6.750%</div>
+                <div class="si-save">Save $291/mo · Borderline threshold</div>
+              </div>
+              <div class="strike-item">
+                <div class="si-top"><div class="si-name">Margaret Liu</div><div class="si-rate" style="color:var(--warning)">-0.250%</div></div>
+                <div style="font-size:0.75rem;color:var(--txt);font-weight:700;margin-bottom:2px">7.000% → 6.750%</div>
+                <div class="si-save">Save $189/mo · Watching</div>
+              </div>
+            </div>
+
+            <!-- WEEKLY FUNNEL -->
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><div class="card-title">Weekly Conversion Funnel</div></div>
+              <div class="funnel">
+                <div class="funnel-stage"><div class="funnel-n" style="color:#60a5fa">31</div><div class="funnel-l">Convos</div></div>
+                <div class="funnel-stage"><div class="funnel-n" style="color:#a78bfa">8</div><div class="funnel-l">Apps</div></div>
+                <div class="funnel-stage"><div class="funnel-n" style="color:var(--accent)">6</div><div class="funnel-l">Pre-App</div></div>
+                <div class="funnel-stage"><div class="funnel-n" style="color:var(--success)">3</div><div class="funnel-l">Closed</div></div>
+              </div>
+              <div style="font-size:0.62rem;color:var(--txt3);margin-top:7px">4-week avg: 26% convos→apps (yours: 26% ✓)</div>
+            </div>
+
+            <!-- FINANCIAL PULSE -->
+            <div class="card">
+              <div class="card-header"><div class="card-title">Financial Pulse</div><span style="font-size:0.62rem;color:var(--txt3)">Live</span></div>
+              <div class="pulse-row"><div class="pulse-lbl">Safety Net %</div><div class="pulse-track"><div class="pulse-fill" style="width:94%;background:var(--success)"></div></div><div class="pulse-pct" style="color:var(--success)">94%</div></div>
+              <div class="pulse-row"><div class="pulse-lbl">Wealth Building</div><div class="pulse-track"><div class="pulse-fill" style="width:71%;background:var(--info)"></div></div><div class="pulse-pct" style="color:var(--info)">71%</div></div>
+              <div class="pulse-row"><div class="pulse-lbl">Tax Reservoir</div><div class="pulse-track"><div class="pulse-fill" style="width:88%;background:var(--accent)"></div></div><div class="pulse-pct" style="color:var(--accent)">88%</div></div>
+              <div class="pulse-row"><div class="pulse-lbl">Hourly Rate</div><div class="pulse-track"><div class="pulse-fill" style="width:100%;background:var(--success)"></div></div><div class="pulse-pct" style="color:var(--success)">+8%</div></div>
+              <div class="pulse-row"><div class="pulse-lbl">Time Off Progress</div><div class="pulse-track"><div class="pulse-fill" style="width:40%;background:var(--warning)"></div></div><div class="pulse-pct" style="color:var(--warning)">40%</div></div>
+
+              <!-- PRODUCTION TRACKER -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+                <div style="font-size:0.78rem;font-weight:700;color:var(--txt);margin-bottom:6px">Production Tracker</div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px">
+                  <div style="font-size:2rem;font-weight:800;color:var(--txt)">42</div>
+                  <div style="font-size:0.72rem;color:var(--txt3)">/ 80 goal · Gap: 38 loans</div>
+                </div>
+                <div class="kpi-bar" style="height:6px"><div class="kpi-fill" style="width:52.5%;background:var(--success)"></div></div>
+                <div style="font-size:0.65rem;color:var(--warning);margin-top:5px">At pace: 5.3 loans/mo needed to hit goal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PLP ENGINE ══════════════════ -->
+    <div id="s-plp" class="screen">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="go('pipeline')">← Back</button>
+          <div><div class="tb-title" id="plp-title">PLP Engine — Maria Chen</div><div class="tb-sub">Refinance · $890,000 · Step 4 of 15</div></div>
+        </div>
+        <div class="tb-right">
+          <span class="badge badge-trid">⏱ TRID: <span id="tc">04:12:38</span></span>
+          <button class="btn btn-ob btn-sm" onclick="go('ob')">OB Dashboard →</button>
+          <button class="btn btn-gold btn-sm" onclick="show('modal-approve')">Review &amp; Approve</button>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="content" style="height:calc(100vh - 56px);padding:16px">
+        <div class="plp-layout">
+          <!-- STEPS PANEL -->
+          <div class="plp-steps" id="plp-step-list"></div>
+          <!-- MAIN DETAIL -->
+          <div class="plp-main" id="plp-detail"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ OB / MARKET INTEL ══════════════════ -->
+    <div id="s-ob" class="screen">
+      <div class="topbar">
+        <div><div class="tb-title">Market Intelligence — Optimal Blue</div><div class="tb-sub">Live rate data · Product eligibility · Strike Rate Engine · Guideline Checker</div></div>
+        <div class="tb-right">
+          <div class="ob-live" style="background:var(--success-dim);border:1px solid rgba(16,185,129,0.3);padding:4px 10px;border-radius:5px"><div class="ob-dot"></div>OB Live Feed Connected</div>
+          <button class="btn btn-gold btn-sm">Run Best-Ex</button>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="content fi">
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-lbl">30-Yr Fixed (Avg)</div><div class="kpi-val">6.875<span class="kpi-unit">%</span></div><div style="font-size:0.65rem;color:var(--success);margin-top:4px">↓ -0.125% from 30d ago</div></div>
+          <div class="kpi"><div class="kpi-lbl">MBS Today</div><div class="kpi-val">+12<span class="kpi-unit">bps</span></div><div style="font-size:0.65rem;color:var(--success);margin-top:4px">Refi window: OPEN ✓</div></div>
+          <div class="kpi"><div class="kpi-lbl">Strike Alerts</div><div class="kpi-val">3</div><div style="font-size:0.65rem;color:var(--accent);margin-top:4px">Scripts ready</div></div>
+          <div class="kpi"><div class="kpi-lbl">Lock Recs Pending</div><div class="kpi-val">2</div><div style="font-size:0.65rem;color:var(--warning);margin-top:4px">Awaiting LO approval</div></div>
+        </div>
+
+        <div class="ob-page-layout">
+          <div>
+            <!-- PRODUCT ELIGIBILITY ENGINE -->
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header">
+                <div class="card-title">Product Eligibility Engine</div>
+                <span class="badge badge-ob">Powered by Optimal Blue</span>
+              </div>
+
+              <!-- BORROWER LOOKUP OR MANUAL -->
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;padding:10px 12px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:8px">
+                <span style="font-size:0.72rem;font-weight:600;color:var(--accent)">✦ Auto-Fill:</span>
+                <select class="borrower-select" style="flex:1;margin:0" onchange="autofillBorrower(this.value)">
+                  <option value="">Select a borrower profile to auto-populate →</option>
+                  <option value="chen">Maria Chen — Refi · $890K · FICO 762</option>
+                  <option value="williams">Patricia Williams — Purchase · $950K · FICO 748</option>
+                  <option value="nguyen">Kim & Linh Nguyen — Purchase · $620K · FICO 731</option>
+                  <option value="martinez">David Martinez — Purchase · $785K · FICO 755</option>
+                </select>
+                <span style="font-size:0.65rem;color:var(--txt3)">or enter manually below</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+                <div class="form-group"><div class="form-label">Loan Amount</div><input class="input-field" id="ob-amount" placeholder="$0" value="$890,000"></div>
+                <div class="form-group"><div class="form-label">Property Type</div><select class="select-field" id="ob-type"><option>SFR</option><option>Condo</option><option>Multi-Family</option></select></div>
+                <div class="form-group"><div class="form-label">LTV</div><input class="input-field" id="ob-ltv" placeholder="0%" value="72%"></div>
+                <div class="form-group"><div class="form-label">FICO Score</div><input class="input-field" id="ob-fico" placeholder="0" value="762"></div>
+                <div class="form-group"><div class="form-label">Loan Purpose</div><select class="select-field" id="ob-purpose"><option>Refinance</option><option>Purchase</option></select></div>
+                <div class="form-group"><div class="form-label">State</div><input class="input-field" id="ob-state" placeholder="CA" value="CA"></div>
+                <div class="form-group"><div class="form-label">DTI</div><input class="input-field" id="ob-dti" placeholder="0%" value="38.4%"></div>
+                <div class="form-group"><div class="form-label">Occupancy</div><select class="select-field"><option>Primary</option><option>Investment</option></select></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:14px">
+                <button class="btn btn-gold">Pull OB Programs</button>
+                <button class="btn btn-ob">Guideline Check</button>
+                <button class="btn btn-ghost btn-sm">Reset Fields</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div class="action-row" style="border-left:3px solid var(--accent)">
+                  <div class="aicon" style="background:var(--accent-dim)">🏆</div>
+                  <div class="atext"><div class="atitle">30-Yr Fixed — Best Execution</div><div class="asub">Rate: 6.875% · APR: 6.94% · No-points option · UWM eligible</div></div>
+                  <span class="badge badge-yellow">Best-Ex</span>
+                </div>
+                <div class="action-row">
+                  <div class="aicon" style="background:rgba(255,255,255,0.05)">📊</div>
+                  <div class="atext"><div class="atitle">7/1 ARM — Jumbo Portfolio</div><div class="asub">Rate: 6.250% · APR: 7.12% · Break-even: 48 months · Good for &lt;7yr horizon</div></div>
+                  <span class="badge badge-blue">Option 2</span>
+                </div>
+                <div class="action-row">
+                  <div class="aicon" style="background:rgba(255,255,255,0.05)">💰</div>
+                  <div class="atext"><div class="atitle">30-Yr Fixed — No-Cost Refi</div><div class="asub">Rate: 7.125% · $0 closing costs · Best for short hold period</div></div>
+                  <span class="badge badge-blue">Option 3</span>
+                </div>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="btn btn-gold btn-sm" onclick="show('modal-tca')">Generate TCA Presentation</button>
+                <button class="btn btn-ghost btn-sm">Create Outreach Script</button>
+              </div>
+            </div>
+
+            <!-- GUIDELINE CHECKER -->
+            <div class="card">
+              <div class="card-header"><div class="card-title">Automated Guideline Checker</div><span class="badge badge-green">All Clear ✓</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">Loan Limits</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ Within Limits</div><div style="font-size:0.62rem;color:var(--txt3)">$890K of $1.149M max</div></div>
+                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">DTI</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ 38.4%</div><div style="font-size:0.62rem;color:var(--txt3)">Max: 45% (AUS)</div></div>
+                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">Reserves</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ 14 Months</div><div style="font-size:0.62rem;color:var(--txt3)">Required: 12 months</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div>
+            <div class="card" style="margin-bottom:12px;border-color:rgba(245,158,11,0.3)">
+              <div class="card-header"><div class="card-title">⚠ Rate Lock Recommendation</div></div>
+              <div class="gate-bar" style="margin-bottom:10px">
+                <div class="gate-icon">🔒</div>
+                <div class="gate-txt"><strong>Lock Now — 78% Confidence</strong><br>MBS trending favorable. Cost of waiting: ~$1,200.</div>
+                <button class="gate-btn" onclick="show('modal-approve')">Approve Lock</button>
+              </div>
+              <div class="comp-check"><div class="cdot" style="background:var(--success)"></div>NMLS license verified — LO approval gate active</div>
+              <div class="comp-check"><div class="cdot" style="background:var(--warning)"></div>Patricia Williams · $950,000 · Expires in 6 days</div>
+            </div>
+
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><div class="card-title">30-Day Rate Trend</div><span class="badge badge-green">Refi Window Open</span></div>
+              <svg class="rate-chart-svg" viewBox="0 0 260 70">
+                <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fcdd06" stop-opacity="0.25"/><stop offset="100%" stop-color="#fcdd06" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,52 C18,49 36,55 56,47 C76,39 96,45 116,42 C136,39 152,49 172,41 C192,33 210,35 228,29 C240,25 252,22 260,19" fill="none" stroke="#fcdd06" stroke-width="1.8"/>
+                <path d="M0,52 C18,49 36,55 56,47 C76,39 96,45 116,42 C136,39 152,49 172,41 C192,33 210,35 228,29 C240,25 252,22 260,19 L260,70 L0,70 Z" fill="url(#rg)"/>
+                <text x="2" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">30d ago</text>
+                <text x="210" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">Today</text>
+                <text x="218" y="17" fill="#fcdd06" font-size="8.5" font-weight="700" font-family="Inter">6.875%</text>
+              </svg>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">Database Alerts</div><span class="badge badge-orange">3 Active</span></div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg-deep);border-radius:6px;cursor:pointer">
+                  <div style="width:6px;height:6px;border-radius:50%;background:var(--danger);flex-shrink:0"></div>
+                  <div style="font-size:0.72rem;color:var(--txt2);flex:1"><strong>Andrew Chen</strong> — -0.625% · Script ready</div>
+                  <span style="font-size:0.6rem;color:var(--danger);font-weight:700">CALL</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg-deep);border-radius:6px">
+                  <div style="width:6px;height:6px;border-radius:50%;background:var(--warning);flex-shrink:0"></div>
+                  <div style="font-size:0.72rem;color:var(--txt2);flex:1"><strong>Robert Park</strong> — -0.375% borderline</div>
+                  <span style="font-size:0.6rem;color:var(--warning);font-weight:700">WATCH</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg-deep);border-radius:6px">
+                  <div style="width:6px;height:6px;border-radius:50%;background:var(--info);flex-shrink:0"></div>
+                  <div style="font-size:0.72rem;color:var(--txt2);flex:1"><strong>Torres</strong> — 1yr close anniversary · touch</div>
+                  <span style="font-size:0.6rem;color:var(--info);font-weight:700">TOUCH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ BORROWER INTAKE / POS ══════════════════ -->
+    <div id="s-pos" class="screen">
+      <div class="topbar">
+        <div><div class="tb-title">Borrower Intake — Point of Sale</div><div class="tb-sub">AILO client-facing intake portal · TCPA compliant · AI-assisted pre-qual</div></div>
+        <div class="tb-right">
+          <button class="btn btn-ghost btn-sm" onclick="go('pipeline')">← LO Dashboard</button>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="content" style="padding:0">
+        <!-- POS HEADER -->
+        <div class="pos-header">
+          <div class="pos-logo">
+            <div class="sb-mark" style="width:28px;height:28px;font-size:12px">LA</div>
+            <div style="font-size:0.75rem;font-weight:700;color:#f3f4f6">The Loan Atlas</div>
+          </div>
+          <div class="pos-step-bar">
+            <div class="pos-step done" id="ps0">1 Loan Type</div>
+            <div class="pos-step active" id="ps1">2 About You</div>
+            <div class="pos-step" id="ps2">3 Property</div>
+            <div class="pos-step" id="ps3">4 Finances</div>
+            <div class="pos-step" id="ps4">5 Consent</div>
+            <div class="pos-step" id="ps5">6 Complete</div>
+          </div>
+          <div style="font-size:0.7rem;color:#6b7280">Secure · Encrypted · NMLS #XXXXX</div>
+        </div>
+
+        <div class="pos-body">
+          <!-- STEP 1 (Already done) shows step 2 -->
+          <div class="pos-card" id="pos-step-2">
+            <div class="pos-step-label">Step 2 of 6 — About You</div>
+            <div class="pos-title">Tell us a bit about yourself</div>
+            <div class="pos-sub">This helps us find the best loan programs for your situation. It takes about 3 minutes and won't affect your credit score.</div>
+            <div class="pos-progress"><div class="pos-progress-fill" style="width:33%"></div></div>
+
+            <div class="pos-field-grid" style="margin-bottom:14px">
+              <div>
+                <div class="pos-label">First Name *</div>
+                <input class="pos-input" placeholder="John" value="David">
+              </div>
+              <div>
+                <div class="pos-label">Last Name *</div>
+                <input class="pos-input" placeholder="Smith" value="Martinez">
+              </div>
+              <div>
+                <div class="pos-label">Email Address *</div>
+                <input class="pos-input" type="email" placeholder="john@email.com" value="david.martinez@...">
+              </div>
+              <div>
+                <div class="pos-label">Phone Number *</div>
+                <input class="pos-input" type="tel" placeholder="(555) 000-0000">
+              </div>
+              <div>
+                <div class="pos-label">Co-Borrower?</div>
+                <select class="pos-select">
+                  <option>No co-borrower</option>
+                  <option>Yes, adding co-borrower</option>
+                </select>
+              </div>
+              <div>
+                <div class="pos-label">Best Time to Reach You</div>
+                <select class="pos-select">
+                  <option>Morning (8am–12pm)</option>
+                  <option>Afternoon (12pm–5pm)</option>
+                  <option>Evening (5pm–8pm)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <div class="pos-label" style="margin-bottom:8px">What is your primary goal? *</div>
+              <div class="pos-option-grid">
+                <div class="pos-option sel" onclick="selOption(this)">
+                  <div class="pos-option-icon">🏠</div>
+                  <div class="pos-option-label">Buy a Home</div>
+                  <div class="pos-option-sub">I'm ready to purchase</div>
+                </div>
+                <div class="pos-option" onclick="selOption(this)">
+                  <div class="pos-option-icon">🔄</div>
+                  <div class="pos-option-label">Refinance</div>
+                  <div class="pos-option-sub">Lower my rate or cash out</div>
+                </div>
+                <div class="pos-option" onclick="selOption(this)">
+                  <div class="pos-option-icon">📋</div>
+                  <div class="pos-option-label">Just Exploring</div>
+                  <div class="pos-option-sub">Getting a feel for the market</div>
+                </div>
+                <div class="pos-option" onclick="selOption(this)">
+                  <div class="pos-option-icon">💰</div>
+                  <div class="pos-option-label">Investment Property</div>
+                  <div class="pos-option-sub">Rental or fix-and-flip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pos-trust">
+              <div style="font-size:0.68rem">🔒 Your information is encrypted and secure. We never sell your data.</div>
+              <div class="trust-dots"><div class="trust-dot"></div><div class="trust-dot"></div><div class="trust-dot"></div></div>
+            </div>
+
+            <div class="pos-nav">
+              <button class="btn btn-ghost">← Back</button>
+              <div style="font-size:0.68rem;color:var(--txt3)">Step 2 of 6</div>
+              <button class="btn btn-gold" onclick="posNext()">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 5 CONSENT (hidden, shown on posNext) -->
+          <div class="pos-card" id="pos-step-5" style="display:none">
+            <div class="pos-step-label">Step 5 of 6 — Consent &amp; Authorization</div>
+            <div class="pos-title">A few important agreements</div>
+            <div class="pos-sub">Required for us to process your application and contact you. Please review carefully.</div>
+            <div class="pos-progress"><div class="pos-progress-fill" style="width:83%"></div></div>
+
+            <div class="pos-tcpa" style="margin-bottom:12px">
+              <strong>TCPA Consent:</strong> By checking the box below, you authorize The Loan Atlas and its licensed loan originators to contact you by telephone, text message, or email at the number and address you provided, including via automated means. You understand this consent is not required to obtain services. Message &amp; data rates may apply. You may opt out at any time by replying STOP.
+            </div>
+            <div class="pos-check-row" style="margin-bottom:12px">
+              <div class="pos-cb" id="cb1" onclick="togglePosCheck('cb1')"></div>
+              <div style="font-size:0.75rem;color:var(--txt2)">I authorize The Loan Atlas to contact me via phone, text, or email regarding my loan inquiry. <a href="#">View full TCPA disclosure</a></div>
+            </div>
+            <div class="pos-check-row" style="margin-bottom:12px">
+              <div class="pos-cb" id="cb2" onclick="togglePosCheck('cb2')"></div>
+              <div style="font-size:0.75rem;color:var(--txt2)">I understand that submitting this form does not constitute a loan application or commitment to lend. <a href="#">View disclosures</a></div>
+            </div>
+            <div class="pos-check-row" style="margin-bottom:16px">
+              <div class="pos-cb" id="cb3" onclick="togglePosCheck('cb3')"></div>
+              <div style="font-size:0.75rem;color:var(--txt2)">I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>. I understand how my data is used under CCPA.</div>
+            </div>
+
+            <div class="ai-brief" style="margin-bottom:14px">
+              <div class="ai-ava">🤖</div>
+              <div>
+                <div class="ai-tag">✦ AI Companion · Auto-Processing</div>
+                <div class="ai-body" style="font-size:0.72rem">Once you submit, our AI will instantly analyze your profile, assign you to the right loan program, and notify your loan officer. You'll receive a personalized pre-qualification within minutes.</div>
+              </div>
+            </div>
+
+            <div class="pos-nav">
+              <button class="btn btn-ghost" onclick="posBack()">← Back</button>
+              <button class="btn btn-gold" style="font-size:0.82rem;padding:9px 20px">Submit &amp; Get Pre-Qualified 🚀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+</div><!-- end .app -->
+
+<!-- ── MODALS ── -->
+
+<!-- Approve / Lock -->
+<div class="overlay" id="modal-approve">
+  <div class="modal">
+    <div class="mh"><div><div class="mt">Human Approval Gate — Rate Lock</div><div class="ms">NMLS Required · PLP Step 9 · Patricia Williams · $950,000</div></div><button class="mx" onclick="hide('modal-approve')">×</button></div>
+    <div class="mb">
+      <div style="background:var(--warning-dim);border:1px solid rgba(245,158,11,0.3);border-radius:7px;padding:10px 13px;margin-bottom:11px;font-size:0.75rem;color:var(--txt2)"><strong style="color:#fbbf24">⚠ Licensed Action — Explicit Approval Required</strong><br>AILO cannot execute a rate lock without your confirmation. This action is logged in the compliance audit trail with your NMLS ID and UTC timestamp.</div>
+      <div class="ob-panel" style="margin-bottom:11px">
+        <div class="ob-head"><div class="ob-logo">OB</div><div style="font-size:0.82rem;font-weight:700;color:var(--txt)">Optimal Blue Recommendation</div><div class="ob-live"><div class="ob-dot"></div>Live</div></div>
+        <div class="ob-rates"><div class="ob-rate sel"><div class="ob-rl">30-Yr Fixed</div><div class="ob-rv">7.000%</div><div class="ob-rs">Lock 30 days</div></div><div class="ob-rate"><div class="ob-rl">45-Day Lock</div><div class="ob-rv">7.125%</div><div class="ob-rs">+0.125%</div></div><div class="ob-rate"><div class="ob-rl">Float Cost</div><div class="ob-rv">~$1,200</div><div class="ob-rs">Est. risk</div></div></div>
+        <div style="font-size:0.68rem;color:var(--txt3)">Confidence: <strong style="color:#93c5fd">78% LOCK NOW</strong> · MBS +12bps · Fed meeting next week (risk)</div>
+      </div>
+      <div class="comp-check"><div class="cdot" style="background:var(--success)"></div>All TRID parameters verified · Borrower consent on file</div>
+      <div class="comp-check"><div class="cdot" style="background:var(--success)"></div>Investor (UWM) confirmed eligible · Submission ready</div>
+      <div class="comp-check"><div class="cdot" style="background:var(--warning)"></div>Audit log entry will be created on approval with your NMLS ID</div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" onclick="hide('modal-approve')">Float — Monitor</button><button class="btn btn-gold" onclick="hide('modal-approve')">✓ I Approve — Execute Lock</button></div>
+  </div>
+</div>
+
+<!-- TCA -->
+<div class="overlay" id="modal-tca">
+  <div class="modal">
+    <div class="mh"><div><div class="mt">Total Cost Analysis — Generated</div><div class="ms">Maria Chen · $890,000 · 3 Scenarios · Powered by OB</div></div><button class="mx" onclick="hide('modal-tca')">×</button></div>
+    <div class="mb">
+      <div class="ai-tag">✦ AI Companion · OB Data · Auto-Generated</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">
+        <div style="background:var(--bg-deep);border:1.5px solid var(--accent-border);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.6rem;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:5px">⭐ Best-Ex</div><div style="font-size:0.88rem;font-weight:800">30-Yr Fixed</div><div style="font-size:1.25rem;font-weight:800;color:var(--accent);margin:3px 0">6.875%</div><div style="font-size:0.68rem;color:var(--txt3)">$5,843/mo · $0 pts</div></div>
+        <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.6rem;color:var(--txt3);font-weight:700;text-transform:uppercase;margin-bottom:5px">Option 2</div><div style="font-size:0.88rem;font-weight:800">7/1 ARM</div><div style="font-size:1.25rem;font-weight:800;color:var(--txt);margin:3px 0">6.250%</div><div style="font-size:0.65rem;color:var(--success)">Save $361/mo (7yr)</div></div>
+        <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.6rem;color:var(--txt3);font-weight:700;text-transform:uppercase;margin-bottom:5px">Option 3</div><div style="font-size:0.88rem;font-weight:800">No-Cost</div><div style="font-size:1.25rem;font-weight:800;color:var(--txt);margin:3px 0">7.125%</div><div style="font-size:0.65rem;color:var(--txt3)">$0 closing costs</div></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" onclick="hide('modal-tca')">Edit</button><button class="btn btn-ob btn-sm" onclick="hide('modal-tca')">Save to OB</button><button class="btn btn-gold" onclick="hide('modal-tca')">Send to Client</button></div>
+  </div>
+</div>
+
+<!-- Strike Modal -->
+<div class="overlay" id="modal-strike">
+  <div class="modal">
+    <div class="mh"><div><div class="mt">Strike Rate Script — Andrew &amp; Mei Chen</div><div class="ms">-0.625% · $487/mo savings · OB data · Call-ready</div></div><button class="mx" onclick="hide('modal-strike')">×</button></div>
+    <div class="mb">
+      <div class="ai-tag">✦ AI Companion · OB Rate Data</div>
+      <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:7px;padding:12px;font-size:0.76rem;color:var(--txt2);line-height:1.75;margin-top:8px">
+        <p style="margin-bottom:8px">"Hey Andrew, it's Trey. I've been watching your loan and rates just hit the number I've been waiting for. Quick question — what would $487 more in your pocket every month mean for you and Mei right now?"</p>
+        <p style="margin-bottom:8px"><em>(pause — let them respond)</em></p>
+        <p>"That's exactly what a refinance does at today's 6.25%. Over the life of your loan, that's $174,000 back in your hands. The math is locked in — I just need 15 minutes with you this week. When works?"</p>
+      </div>
+      <div style="margin-top:9px;padding:8px 11px;background:var(--ob-dim);border:1px solid rgba(37,99,235,0.25);border-radius:6px;font-size:0.68rem;color:#93c5fd">📊 OB: 6.875% → 6.250% · Balance $812,500 · LTV 68% · 28yr remaining</div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" onclick="hide('modal-strike')">Edit Script</button><button class="btn btn-gold" onclick="hide('modal-strike')">Send Text + Script</button></div>
+  </div>
+</div>
+
+<!-- New Loan -->
+<div class="overlay" id="modal-newloan">
+  <div class="modal">
+    <div class="mh"><div><div class="mt">New Loan File</div><div class="ms">PLP Step 1 · AI Companion will auto-populate available fields</div></div><button class="mx" onclick="hide('modal-newloan')">×</button></div>
+    <div class="mb">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+        <div><div class="form-label">Borrower Name</div><input class="input-field" placeholder="Full name..."></div>
+        <div><div class="form-label">Loan Type</div><select class="select-field"><option>Purchase</option><option>Refinance</option><option>Reverse</option></select></div>
+        <div><div class="form-label">Est. Amount</div><input class="input-field" placeholder="$"></div>
+        <div><div class="form-label">Source</div><select class="select-field"><option>Referral Partner</option><option>Website Lead</option><option>Database</option></select></div>
+      </div>
+      <div class="gate-bar" style="margin-top:10px;background:var(--accent-dim);border-color:var(--accent-border)">
+        <div class="gate-icon">✦</div>
+        <div class="gate-txt"><strong style="color:var(--txt)">AI Companion will:</strong> verify TCPA consent, assign drip, notify you, pre-populate pre-qual from any data on file.</div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" onclick="hide('modal-newloan')">Cancel</button><button class="btn btn-gold" onclick="hide('modal-newloan')">Create &amp; Launch PLP</button></div>
+  </div>
+</div>
+
+<script>
+// ── THEME ──
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  document.body.classList.toggle('light');
+}
+
+// ── NAVIGATION ──
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('s-' + id);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    if (oc.includes("'" + id + "'")) btn.classList.add('active');
+  });
+  if (id === 'plp') initPLP();
+}
+
+// ── MODALS ──
+function show(id) { document.getElementById(id).classList.add('open'); }
+function hide(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); }));
+
+// ── PHASE EXPAND ──
+const PHASE_DATA = {
+  1: { label: 'Phase 1 — Client Intake & Qualification (14 files)', loans: [
+    { n:'David Martinez', t:'Purchase', step:'Step 1 — Intake', amt:'$785,000', s:'new', a:'Review' },
+    { n:'Kim & Linh Nguyen', t:'Purchase', step:'Step 2 — Pre-Qual', amt:'$620,000', s:'active', a:'Review Video' },
+    { n:'Mike & Sara Johnson', t:'Refinance', step:'Step 3 — Documents', amt:'$1,250,000', s:'trid', a:'TRID ⚠' },
+    { n:'Thomas & Amy Reed', t:'Purchase', step:'Step 1 — Intake', amt:'$445,000', s:'new', a:'Assign Drip' },
+    { n:'Carlos Gutierrez', t:'Purchase', step:'Step 2 — Pre-Qual', amt:'$390,000', s:'active', a:'ECOA Review' },
+  ]},
+  2: { label: 'Phase 2 — Loan Options & Application (11 files)', loans: [
+    { n:'Maria Chen', t:'Refinance', step:'Step 4 — Loan Programs', amt:'$890,000', s:'trid', a:'LE Due Today' },
+    { n:'Robert & Angela Park', t:'Purchase', step:'Step 5 — Nurture', amt:'$540,000', s:'active', a:'Drip Active' },
+    { n:'Stephanie Morris', t:'Refinance', step:'Step 6 — App QC', amt:'$712,000', s:'active', a:'AUS Pending' },
+  ]},
+  3: { label: 'Phase 3 — Processing & Underwriting (15 files)', loans: [
+    { n:'Patricia Williams', t:'Purchase', step:'Step 9 — Rate Lock', amt:'$950,000', s:'action', a:'Lock Approval ⚠' },
+    { n:'James Thompson', t:'Purchase', step:'Step 7 — Processing', amt:'$675,000', s:'active', a:'On Track' },
+    { n:'Jennifer & Sam Lee', t:'Purchase', step:'Step 8 — Submission', amt:'$820,000', s:'active', a:'On Track' },
+  ]},
+  4: { label: 'Phase 4 — Approval & Closing (8 files)', loans: [
+    { n:'Tyler & Grace Kim', t:'Purchase', step:'Step 10 — Approved', amt:'$720,000', s:'active', a:'3 Conditions' },
+    { n:'Samuel Torres', t:'Refinance', step:'Step 11 — CD Review', amt:'$560,000', s:'trid', a:'CD Window' },
+  ]},
+  5: { label: 'Phase 5 — Post-Close & Retention (4 files)', loans: [
+    { n:'Andrew & Mei Chen', t:'Closed', step:'Step 14 — Retention', amt:'$845,000', s:'action', a:'Refi Opp 🔥' },
+    { n:'Nguyen (Closed)', t:'Closed', step:'Step 13 — Post-Close', amt:'$580,000', s:'active', a:'CPA Sent' },
+  ]},
+};
+let openPhase = null;
+
+function expandPhase(n, el) {
+  const panel = document.getElementById('phase-list-panel');
+  const blocks = document.querySelectorAll('.phase-block');
+  if (openPhase === n) { closePhase(); return; }
+  openPhase = n;
+  blocks.forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  const d = PHASE_DATA[n];
+  document.getElementById('llp-title').textContent = d.label;
+  const tbody = document.getElementById('loan-table-body');
+  const sColors = { new:'color:var(--info)', active:'color:var(--success)', trid:'color:#fbbf24', action:'color:var(--danger)' };
+  tbody.innerHTML = d.loans.map(l => `
+    <div class="lt-row" onclick="go('plp')">
+      <div><div class="lt-name">${l.n}</div></div>
+      <div class="lt-cell">${l.t}</div>
+      <div class="lt-cell">${l.step}</div>
+      <div class="lt-amt">${l.amt}</div>
+      <div><span class="badge ${l.s==='action'?'badge-red':l.s==='trid'?'badge-trid':'badge-green'}">${l.s}</span></div>
+      <div><button class="btn btn-ghost btn-sm" style="${sColors[l.s]||''};font-size:0.62rem;padding:3px 8px">${l.a}</button></div>
+    </div>`).join('');
+  panel.style.display = 'block';
+  panel.classList.add('fi');
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+}
+function closePhase() {
+  openPhase = null;
+  document.querySelectorAll('.phase-block').forEach(b => b.classList.remove('selected'));
+  document.getElementById('phase-list-panel').style.display = 'none';
+}
+
+// ── MORNING BRIEF — TIME BLOCKS ──
+function toggleBlock(n) {
+  const tasks = document.getElementById('tt' + n);
+  const arrow = document.getElementById('te' + n);
+  if (tasks.classList.contains('open')) {
+    tasks.classList.remove('open'); tasks.style.display = 'none';
+    arrow.classList.remove('open');
+  } else {
+    tasks.classList.add('open'); tasks.style.display = 'block';
+    arrow.classList.add('open');
+  }
+}
+function toggleCheck(el) {
+  el.classList.toggle('done');
+  const txt = el.nextElementSibling;
+  if (txt) txt.classList.toggle('done');
+}
+// Auto-open first two blocks
+setTimeout(() => { toggleBlock(1); toggleBlock(2); }, 100);
+
+// ── PLP STEPS ──
+const STEPS = [
+  { n:1, name:'Inbound Capture', ph:'Phase 1', st:'done' },
+  { n:2, name:'Pre-Qualification', ph:'Phase 1', st:'done' },
+  { n:3, name:'Document Collection', ph:'Phase 1', st:'done' },
+  { n:4, name:'Loan Program Research', ph:'Phase 2', st:'active' },
+  { n:5, name:'Nurture', ph:'Phase 2', st:'locked' },
+  { n:6, name:'Application QC + AUS', ph:'Phase 2', st:'locked' },
+  { n:7, name:'Needs Memo & Services', ph:'Phase 3', st:'locked' },
+  { n:8, name:'File Submission', ph:'Phase 3', st:'locked' },
+  { n:9, name:'Investor Selection & Lock', ph:'Phase 3', st:'locked' },
+  { n:10, name:'Approval & Conditions', ph:'Phase 4', st:'locked' },
+  { n:11, name:'Closing Disclosure', ph:'Phase 4', st:'locked' },
+  { n:12, name:'Docs, Funding, Recording', ph:'Phase 4', st:'locked' },
+  { n:13, name:'Post-Close & Referrals', ph:'Phase 5', st:'locked' },
+  { n:14, name:'Ongoing Debt Management', ph:'Phase 5', st:'locked' },
+  { n:15, name:'Dashboard & Planning', ph:'Phase 5', st:'locked' },
+];
+let activeStep = 4;
+
+const STEP_CONTENT = {
+  4: {
+    title: 'Step 4 — Loan Program Research',
+    sub: 'OB API queried · 3 programs identified · TCA generated · Video script ready · LE due today',
+    actions: [
+      { icon:'🔵', title:'Optimal Blue — 3 Programs Pulled', sub:'Best-Ex: 30-yr Fixed 6.875% · ARM 6.250% · No-Cost 7.125% · LLPA analysis complete', badge:'badge-ob', bl:'OB Live' },
+      { icon:'📊', title:'Total Cost Analysis Generated', sub:'3 scenarios with break-even · 5/10/20yr wealth impact · Personalized for Maria Chen', badge:'badge-green', bl:'Done ✓' },
+      { icon:'🎬', title:'Video Script — TCA Walkthrough', sub:'AI Companion generated · Personalized · ECOA reviewed · Awaiting LO approval', badge:'badge-yellow', bl:'AI Ready' },
+      { icon:'⏱', title:'TRID LE Delivery', sub:'Deadline: TODAY 5:00 PM · LE generated · LO approval required before send', badge:'badge-trid', bl:'LO Approve' },
+    ],
+    gate: true, ob: true,
+    checks: [
+      { c:'dot-green', t:'TRID window: 3 business days from app receipt' },
+      { c:'dot-yellow', t:'LE delivery due TODAY — TRID closes 5:00 PM' },
+      { c:'dot-green', t:'Fair lending / disparate impact review: Clear' },
+      { c:'dot-green', t:'Audit entry queued on LO approval' },
+    ]
+  },
+  9: {
+    title: 'Step 9 — Investor Selection & Rate Lock',
+    sub: 'CRITICAL — NMLS Licensed Action · LO Explicit Approval Required · Patricia Williams',
+    actions: [
+      { icon:'🏦', title:'Investor Selected — United Wholesale Mortgage', sub:'Best-ex vs 6 lenders · LLPA analysis complete · Electronic submission ready', badge:'badge-green', bl:'Done ✓' },
+      { icon:'🔵', title:'OB Rate Lock Recommendation', sub:'30-day lock at 7.000% · 78% confidence LOCK NOW · Cost of floating: ~$1,200', badge:'badge-ob', bl:'OB Live' },
+      { icon:'⚠️', title:'Rate Lock Execution — LO APPROVAL REQUIRED', sub:'AILO cannot and will not execute without your explicit confirmation. Licensed action.', badge:'badge-red', bl:'LO Approve' },
+    ],
+    gate: true, ob: true, trid: false,
+    checks: [
+      { c:'dot-yellow', t:'NMLS: Rate lock = licensed action · Human-in-the-loop mandatory' },
+      { c:'dot-green', t:'Audit log: timestamp + market snapshot + LO NMLS ID' },
+      { c:'dot-green', t:'TRID: Lock triggers downstream CD timeline' },
+      { c:'dot-green', t:'OB data snapshot preserved at recommendation time' },
+    ]
+  },
+  1: {
+    title: 'Step 1 — Inbound Capture',
+    sub: 'Completed · AI chatbot captured · TCPA verified · CRM updated · Drip active',
+    actions: [
+      { icon:'🤖', title:'AI Chatbot Capture', sub:'Website form · 8:22 AM · NLP extracted: name, loan purpose, timeline, contact info', badge:'badge-green', bl:'Done ✓' },
+      { icon:'📋', title:'CRM Record Created', sub:'Pipeline updated · Lead score: High (move-up buyer) · Corp referral opportunity flagged', badge:'badge-green', bl:'Done ✓' },
+      { icon:'✉️', title:'Drip Campaign Enrolled', sub:'Purchase / Pre-Approved Buyer track · FluentCRM · Double opt-in confirmed', badge:'badge-green', bl:'Done ✓' },
+    ],
+    gate: false, ob: false,
+    checks: [
+      { c:'dot-green', t:'TCPA: Double opt-in confirmed · SMS consent logged' },
+      { c:'dot-green', t:'CAN-SPAM: Drip includes unsubscribe + sender ID' },
+      { c:'dot-green', t:'CCPA: Data encrypted at rest from moment of capture' },
+      { c:'dot-green', t:'Human gate completed: LO confirmed campaign placement' },
+    ]
+  }
+};
+
+function initPLP() {
+  renderSteps();
+  renderDetail(activeStep);
+  startTRID();
+}
+function renderSteps() {
+  const el = document.getElementById('plp-step-list');
+  let html = '';
+  let lastPh = '';
+  STEPS.forEach(s => {
+    if (s.ph !== lastPh) { html += `<div class="step-sec-label">${s.ph}</div>`; lastPh = s.ph; }
+    const cls = s.st === 'done' ? 'done' : s.n === activeStep ? 'active' : s.st === 'locked' ? 'locked' : '';
+    const numTxt = s.st === 'done' ? '✓' : s.n;
+    html += `<div class="step-row ${cls}" onclick="${s.st!=='locked'?'selectStep('+s.n+')':''}">
+      <div class="sn">${numTxt}</div>
+      <div class="sinfo"><div class="sname">${s.name}</div><div class="sphase">${s.ph}</div></div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+function selectStep(n) { activeStep = n; renderSteps(); renderDetail(n); }
+function renderDetail(n) {
+  const data = STEP_CONTENT[n] || STEP_CONTENT[4];
+  const el = document.getElementById('plp-detail');
+  let html = `<div class="card fi">
+    <div class="card-header"><div><div class="card-title">${data.title}</div><div class="card-sub">${data.sub}</div></div>${data.gate?`<button class="btn btn-gold btn-sm" onclick="show('modal-approve')">Review &amp; Approve</button>`:''}</div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      ${data.actions.map(a=>`<div class="action-row">
+        <div class="aicon" style="background:var(--bg-hover);font-size:16px">${a.icon}</div>
+        <div class="atext"><div class="atitle">${a.title}</div><div class="asub">${a.sub}</div></div>
+        <span class="badge ${a.badge}">${a.bl}</span>
+      </div>`).join('')}
+    </div>
+    ${data.gate?`<div class="gate-bar" style="margin-top:12px"><div class="gate-icon">🔐</div><div class="gate-txt"><strong>Human Approval Gate:</strong> Review AI-prepared work and approve before any client delivery or licensed action.</div><button class="gate-btn" onclick="show('modal-approve')">Approve</button></div>`:''}
+  </div>`;
+
+  if (data.ob) html += `<div class="ob-panel fi">
+    <div class="ob-head"><div class="ob-logo">OB</div><div style="font-size:0.82rem;font-weight:700;color:var(--txt)">Optimal Blue — Live Rate Feed</div><div class="ob-live"><div class="ob-dot"></div>Connected</div></div>
+    <div class="ob-rates">
+      <div class="ob-rate sel"><div class="ob-rl">Best-Ex Rate</div><div class="ob-rv">6.875%</div><div class="ob-rs">30-Yr Fixed</div></div>
+      <div class="ob-rate"><div class="ob-rl">ARM Option</div><div class="ob-rv">6.250%</div><div class="ob-rs">7/1 ARM</div></div>
+      <div class="ob-rate"><div class="ob-rl">MBS Today</div><div class="ob-rv">+12bps</div><div class="ob-rs">Favorable</div></div>
+    </div>
+    <div class="ob-chips">
+      <div class="ob-chip" onclick="show('modal-tca')">📊 View TCA</div>
+      <div class="ob-chip">📋 Guideline Check</div>
+      <div class="ob-chip">✉️ Generate Script</div>
+      <div class="ob-chip" onclick="go('ob')">→ OB Dashboard</div>
+    </div>
+  </div>`;
+
+  html += `<div class="comp-panel fi">
+    <div class="card-header"><div class="card-title">🛡 Compliance Shield</div>${(n===4)?`<span class="badge badge-trid">⏱ TRID Active</span>`:'<span class="badge badge-green">All Systems Go</span>'}</div>
+    ${n===4?`<div class="trid-chip" style="margin-bottom:10px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fbbf24" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2 2"/></svg><div><div style="font-size:0.62rem;color:var(--txt3)">TRID Window Closes</div><div class="trid-clock" id="tc2">04:12:38</div></div><div style="font-size:0.68rem;color:var(--txt3);margin-left:auto">LE must be delivered by 5:00 PM today</div></div>`:''}
+    ${data.checks.map(c=>`<div class="comp-check"><div class="cdot" style="background:${c.c==='dot-green'?'var(--success)':c.c==='dot-yellow'?'var(--warning)':'var(--danger)'}"></div>${c.t}</div>`).join('')}
+  </div>`;
+
+  el.innerHTML = html;
+  if (n === 4) startTRID();
+}
+
+// TRID CLOCK
+let tSec = 4*3600+12*60+38;
+let tInt = null;
+function startTRID() {
+  clearInterval(tInt);
+  tInt = setInterval(() => {
+    if (tSec > 0) tSec--;
+    const fmt = [Math.floor(tSec/3600), Math.floor((tSec%3600)/60), tSec%60].map(v=>String(v).padStart(2,'0')).join(':');
+    ['tc','tc2'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=fmt; });
+  }, 1000);
+}
+
+// OB AUTOFILL
+const BORROWERS = {
+  chen: { amount:'$890,000', type:'SFR', ltv:'72%', fico:'762', purpose:'Refinance', state:'CA', dti:'38.4%' },
+  williams: { amount:'$950,000', type:'SFR', ltv:'80%', fico:'748', purpose:'Purchase', state:'CA', dti:'41.2%' },
+  nguyen: { amount:'$620,000', type:'SFR', ltv:'85%', fico:'731', purpose:'Purchase', state:'CA', dti:'36.8%' },
+  martinez: { amount:'$785,000', type:'SFR', ltv:'78%', fico:'755', purpose:'Purchase', state:'CA', dti:'39.1%' },
+};
+function autofillBorrower(val) {
+  if (!val) return;
+  const b = BORROWERS[val];
+  if (!b) return;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  set('ob-amount', b.amount); set('ob-ltv', b.ltv); set('ob-fico', b.fico); set('ob-state', b.state); set('ob-dti', b.dti);
+  document.getElementById('ob-purpose').value = b.purpose;
+}
+
+// POS
+function posNext() {
+  document.getElementById('pos-step-2').style.display = 'none';
+  document.getElementById('pos-step-5').style.display = 'block';
+  ['ps0','ps1','ps2','ps3'].forEach(id => { const el=document.getElementById(id); if(el){el.classList.remove('active');el.classList.add('done');} });
+  const p4 = document.getElementById('ps4'); if(p4){ p4.classList.add('active'); }
+}
+function posBack() {
+  document.getElementById('pos-step-5').style.display = 'none';
+  document.getElementById('pos-step-2').style.display = 'block';
+  ['ps0','ps1'].forEach(id => { const el=document.getElementById(id); if(el){el.classList.remove('active');el.classList.add('done');} });
+  const p1 = document.getElementById('ps1'); if(p1){ p1.classList.add('active');p1.classList.remove('done'); }
+  ['ps2','ps3','ps4'].forEach(id => { const el=document.getElementById(id); if(el){el.classList.remove('active','done');} });
+}
+function selOption(el) {
+  document.querySelectorAll('.pos-option').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function togglePosCheck(id) { document.getElementById(id).classList.toggle('checked'); }
+
+// INIT
+go('pipeline');
+</script>
+</body>
+</html>
