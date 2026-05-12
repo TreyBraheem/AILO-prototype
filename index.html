@@ -164,6 +164,7 @@ body.light .int-mock { background: var(--bg-hover); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .fi { animation: fadeIn 0.25s ease forwards; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 
 /* ════════════════════════════════════════
@@ -389,6 +390,41 @@ body.light .ob-rate { background: var(--bg-hover); }
 /* BORROWER LOOKUP DROPDOWN */
 .borrower-select { background: var(--bg-deep); border: 1.5px solid var(--accent-border); border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: var(--txt); font-family: var(--font); width: 100%; outline: none; cursor: pointer; margin-bottom: 12px; }
 .borrower-select option { background: var(--bg-card); }
+
+/* ═══ OB ENHANCED ═══ */
+.ob-page{display:grid;grid-template-columns:1fr 320px;gap:14px}
+.api-log{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px 14px;font-family:'SFMono-Regular',Consolas,monospace;font-size:.68rem;color:#c9d1d9;max-height:200px;overflow-y:auto;line-height:1.7;white-space:pre-wrap;word-break:break-all}
+.log-method{color:#7ee787;font-weight:700}.log-url{color:#79c0ff}.log-status{color:#7ee787}.log-comment{color:#8b949e;font-style:italic}.log-key{color:#d2a8ff}.log-str{color:#a5d6ff}.log-num{color:#79c0ff}
+.result-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer;transition:all var(--trans);position:relative;margin-top:6px}
+.result-card:hover{border-color:var(--accent-border);transform:translateY(-1px)}
+.result-card.bestex{border-color:var(--accent);border-width:2px}
+.result-card.bestex::before{content:'⭐ BEST EXECUTION';position:absolute;top:-8px;left:12px;background:var(--accent);color:#172135;font-size:.55rem;font-weight:800;padding:1px 8px;border-radius:3px}
+.rc-product{font-size:.88rem;font-weight:700;color:var(--txt);margin-bottom:2px}.rc-investor{font-size:.65rem;color:var(--txt3);margin-bottom:8px}
+.rc-rate{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}.rc-apr{font-size:.68rem;color:var(--txt3);margin-top:2px}
+.rc-details{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.rc-d{font-size:.65rem;color:var(--txt3)}.rc-dv{font-size:.75rem;font-weight:600;color:var(--txt)}
+.gl-item{background:var(--bg-deep);border-radius:7px;padding:9px 11px}.gl-item.pass{border:1px solid rgba(16,185,129,0.25)}.gl-item.pending{border:1px solid var(--border2);opacity:.5}
+.gl-label{font-size:.62rem;font-weight:600;color:var(--txt3);margin-bottom:2px}.gl-detail{font-size:.62rem;color:var(--txt3);margin-top:1px}
+.pos-complete-card{text-align:center;padding:40px 30px}
+.pos-check-circle{width:60px;height:60px;border-radius:50%;background:var(--success);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:28px;color:#fff}
+
+/* ═══ COMPANION CHAT ═══ */
+.chat-layout{display:flex;height:100%;min-height:0}.chat-main{flex:1;display:flex;flex-direction:column;min-width:0}.chat-context{width:280px;flex-shrink:0;border-left:1px solid var(--border);overflow-y:auto;padding:14px;background:var(--bg-deep);transition:background var(--trans)}
+.messages-area{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;max-width:85%;animation:fadeIn .2s ease}.msg.ai{align-self:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-ava{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}.msg.ai .msg-ava{background:var(--accent)}.msg.user .msg-ava{background:var(--info-dim);color:var(--info);font-weight:700;font-size:11px}
+.msg-bubble{padding:10px 14px;border-radius:12px;font-size:.8rem;line-height:1.65;color:var(--txt2)}.msg.ai .msg-bubble{background:var(--bg-card);border:1px solid var(--border);border-top-left-radius:4px}.msg.user .msg-bubble{background:var(--accent-dim);border:1px solid var(--accent-border);border-top-right-radius:4px;color:var(--txt)}
+.msg-bubble strong{color:var(--txt)}.msg-time{font-size:.58rem;color:var(--txt3);margin-top:4px}.msg.user .msg-time{text-align:right}
+.typing-ind{display:flex;gap:4px;padding:10px 14px;align-items:center}.td{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:typingBounce 1.2s infinite}.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes typingBounce{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.input-bar{padding:12px 16px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;transition:background var(--trans)}
+.input-wrap{flex:1;display:flex;align-items:flex-end;background:var(--bg-deep);border:1.5px solid var(--border);border-radius:10px;padding:4px 4px 4px 12px;transition:border-color var(--trans)}.input-wrap:focus-within{border-color:var(--accent)}
+.chat-input{flex:1;background:none;border:none;color:var(--txt);font-family:var(--font);font-size:.82rem;line-height:1.5;padding:6px 0;resize:none;outline:none;max-height:120px;overflow-y:auto}.chat-input::placeholder{color:var(--txt3)}
+.send-btn{width:32px;height:32px;border-radius:8px;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--trans);flex-shrink:0}.send-btn:hover{background:#ffe44d}.send-btn:disabled{opacity:.3;cursor:not-allowed}
+.quick-actions{display:flex;gap:5px;flex-wrap:wrap;padding:0 16px 10px;background:var(--bg-card);transition:background var(--trans)}
+.qa{padding:5px 10px;border-radius:6px;font-size:.68rem;font-weight:600;background:var(--bg-deep);border:1px solid var(--border2);color:var(--txt3);cursor:pointer;transition:all var(--trans);font-family:var(--font)}.qa:hover{border-color:var(--accent-border);color:var(--accent);background:var(--accent-dim)}
+.ctx-section{margin-bottom:14px}.ctx-title{font-size:.68rem;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.ctx-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px;transition:background var(--trans)}.ctx-label{font-size:.62rem;color:var(--txt3);font-weight:600}.ctx-value{font-size:.78rem;font-weight:700;color:var(--txt);margin-top:1px}.ctx-sub{font-size:.62rem;color:var(--txt3);margin-top:2px}
+.ctx-pipe-item{display:flex;align-items:center;gap:7px;padding:7px 9px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;margin-bottom:4px;cursor:pointer;transition:all var(--trans)}.ctx-pipe-item:hover{border-color:var(--accent-border)}.ctx-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}.ctx-name{font-size:.72rem;font-weight:600;color:var(--txt)}.ctx-step{font-size:.6rem;color:var(--txt3)}
 </style>
 </head>
 <body class="dark">
@@ -429,6 +465,10 @@ body.light .ob-rate { background: var(--bg-hover); }
     <button class="nav-item" onclick="go('pos')">
       <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M8 5v6"/></svg>
       Borrower Intake
+    </button>
+    <button class="nav-item" onclick="go('companion')">
+      <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13V3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H5l-3 3z"/></svg>
+      AI Companion
     </button>
     <button class="nav-item">
       <svg class="ni" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l1.9 3.8 4.1.6-3 2.9.7 4.1L8 11.4l-3.7 1.9.7-4.1L2 6.4l4.1-.6z"/></svg>
@@ -839,95 +879,139 @@ body.light .ob-rate { background: var(--bg-hover); }
     <!-- ══════════════════ OB / MARKET INTEL ══════════════════ -->
     <div id="s-ob" class="screen">
       <div class="topbar">
-        <div><div class="tb-title">Market Intelligence — Optimal Blue</div><div class="tb-sub">Live rate data · Product eligibility · Strike Rate Engine · Guideline Checker</div></div>
+        <div><div class="tb-title">Market Intelligence — Optimal Blue PPE</div><div class="tb-sub">Scenario Pricing API · Product Eligibility · BESTX™ · OBMMI Indices · Strike Rate Engine</div></div>
         <div class="tb-right">
-          <div class="ob-live" style="background:var(--success-dim);border:1px solid rgba(16,185,129,0.3);padding:4px 10px;border-radius:5px"><div class="ob-dot"></div>OB Live Feed Connected</div>
-          <button class="btn btn-gold btn-sm">Run Best-Ex</button>
+          <div style="display:flex;align-items:center;gap:5px;background:var(--ob-dim);border:1px solid rgba(37,99,235,0.35);padding:4px 10px;border-radius:5px;font-size:0.65rem;font-weight:700;color:#93c5fd">
+            <div class="ob-dot"></div>
+            <span>OB PPE Connected</span>
+            <span style="opacity:0.6;margin-left:3px">· OAuth 2.0</span>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="runOBQuery()">Run BESTX™ Query</button>
           <button class="theme-toggle" onclick="toggleTheme()">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5A5.5 5.5 0 012.5 8 5.5 5.5 0 018 2.5v11z"/></svg>
           </button>
         </div>
       </div>
       <div class="content fi">
-        <div class="kpi-row">
-          <div class="kpi"><div class="kpi-lbl">30-Yr Fixed (Avg)</div><div class="kpi-val">6.875<span class="kpi-unit">%</span></div><div style="font-size:0.65rem;color:var(--success);margin-top:4px">↓ -0.125% from 30d ago</div></div>
-          <div class="kpi"><div class="kpi-lbl">MBS Today</div><div class="kpi-val">+12<span class="kpi-unit">bps</span></div><div style="font-size:0.65rem;color:var(--success);margin-top:4px">Refi window: OPEN ✓</div></div>
-          <div class="kpi"><div class="kpi-lbl">Strike Alerts</div><div class="kpi-val">3</div><div style="font-size:0.65rem;color:var(--accent);margin-top:4px">Scripts ready</div></div>
-          <div class="kpi"><div class="kpi-lbl">Lock Recs Pending</div><div class="kpi-val">2</div><div style="font-size:0.65rem;color:var(--warning);margin-top:4px">Awaiting LO approval</div></div>
+
+        <!-- OBMMI INDICES ROW -->
+        <div style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div class="card-title">OBMMI™ — Optimal Blue Mortgage Market Indices</div>
+            <span style="font-size:0.58rem;color:var(--txt3);font-weight:600;padding:2px 6px;background:var(--bg-deep);border-radius:4px">Live · Real-time lock data · ~35% market coverage</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">30-Yr Fixed Conf.</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.847<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--success)">↓ -12bps</div></div>
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">15-Yr Fixed</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.125<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--success)">↓ -8bps</div></div>
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">FHA 30-Yr</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.375<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--success)">↓ -6bps</div></div>
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">VA 30-Yr</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.250<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--success)">↓ -10bps</div></div>
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">Jumbo 30-Yr</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.937<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--warning)">→ flat</div></div>
+            <div class="kpi" style="padding:10px 12px"><div class="kpi-lbl">USDA 30-Yr</div><div style="font-size:1.2rem;font-weight:800;color:var(--txt);margin:2px 0">6.500<span style="font-size:0.7rem;color:var(--txt3)">%</span></div><div style="font-size:0.6rem;color:var(--success)">↓ -5bps</div></div>
+          </div>
         </div>
 
         <div class="ob-page-layout">
           <div>
-            <!-- PRODUCT ELIGIBILITY ENGINE -->
+            <!-- SCENARIO PRICING API ENGINE -->
             <div class="card" style="margin-bottom:12px">
               <div class="card-header">
-                <div class="card-title">Product Eligibility Engine</div>
-                <span class="badge badge-ob">Powered by Optimal Blue</span>
+                <div>
+                  <div class="card-title">Scenario Pricing API — Product Eligibility Engine</div>
+                  <div class="card-sub">POST /api/ScenarioPricing · Returns BESTX™ and all eligible/ineligible products with LLPA adjustments</div>
+                </div>
+                <span class="badge badge-ob">Powered by Optimal Blue PPE</span>
               </div>
 
               <!-- BORROWER LOOKUP OR MANUAL -->
               <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;padding:10px 12px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:8px">
-                <span style="font-size:0.72rem;font-weight:600;color:var(--accent)">✦ Auto-Fill:</span>
+                <span style="font-size:0.72rem;font-weight:600;color:var(--accent)">✦ Auto-Fill from Loan File:</span>
                 <select class="borrower-select" style="flex:1;margin:0" onchange="autofillBorrower(this.value)">
                   <option value="">Select a borrower profile to auto-populate →</option>
-                  <option value="chen">Maria Chen — Refi · $890K · FICO 762</option>
-                  <option value="williams">Patricia Williams — Purchase · $950K · FICO 748</option>
-                  <option value="nguyen">Kim & Linh Nguyen — Purchase · $620K · FICO 731</option>
-                  <option value="martinez">David Martinez — Purchase · $785K · FICO 755</option>
+                  <option value="chen">Maria Chen — Refi · $890K · FICO 762 · SFR · 72% LTV</option>
+                  <option value="williams">Patricia Williams — Purchase · $950K · FICO 748 · SFR · 80% LTV</option>
+                  <option value="nguyen">Kim & Linh Nguyen — Purchase · $620K · FICO 731 · SFR · 85% LTV</option>
+                  <option value="martinez">David Martinez — Purchase · $785K · FICO 755 · SFR · 78% LTV</option>
                 </select>
-                <span style="font-size:0.65rem;color:var(--txt3)">or enter manually below</span>
+                <span style="font-size:0.65rem;color:var(--txt3)">or enter manually ↓</span>
               </div>
 
+              <!-- API REQUEST FIELDS -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
+                <div class="form-group"><div class="form-label">Loan Amount *</div><input class="input-field" id="ob-amount" value="890000" placeholder="890000"></div>
+                <div class="form-group"><div class="form-label">Property Type *</div><select class="select-field" id="ob-type"><option value="SingleFamily">Single Family</option><option value="Condo">Condo</option><option value="Townhouse">Townhouse</option><option value="MultiFamily">Multi-Family (2-4)</option><option value="ManufacturedHome">Manufactured</option></select></div>
+                <div class="form-group"><div class="form-label">LTV % *</div><input class="input-field" id="ob-ltv" value="72" placeholder="72"></div>
+                <div class="form-group"><div class="form-label">FICO Score *</div><input class="input-field" id="ob-fico" value="762" placeholder="762"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
+                <div class="form-group"><div class="form-label">Loan Purpose *</div><select class="select-field" id="ob-purpose"><option value="Refinance">Refinance — Rate/Term</option><option value="Purchase">Purchase</option><option value="CashOut">Cash-Out Refinance</option></select></div>
+                <div class="form-group"><div class="form-label">State *</div><select class="select-field" id="ob-state"><option value="CA" selected>CA — California</option><option value="TX">TX — Texas</option><option value="FL">FL — Florida</option><option value="AZ">AZ — Arizona</option><option value="NY">NY — New York</option></select></div>
+                <div class="form-group"><div class="form-label">DTI %</div><input class="input-field" id="ob-dti" value="38.4" placeholder="38.4"></div>
+                <div class="form-group"><div class="form-label">Occupancy</div><select class="select-field" id="ob-occ"><option value="PrimaryResidence">Primary Residence</option><option value="SecondHome">Second Home</option><option value="Investment">Investment Property</option></select></div>
+              </div>
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
-                <div class="form-group"><div class="form-label">Loan Amount</div><input class="input-field" id="ob-amount" placeholder="$0" value="$890,000"></div>
-                <div class="form-group"><div class="form-label">Property Type</div><select class="select-field" id="ob-type"><option>SFR</option><option>Condo</option><option>Multi-Family</option></select></div>
-                <div class="form-group"><div class="form-label">LTV</div><input class="input-field" id="ob-ltv" placeholder="0%" value="72%"></div>
-                <div class="form-group"><div class="form-label">FICO Score</div><input class="input-field" id="ob-fico" placeholder="0" value="762"></div>
-                <div class="form-group"><div class="form-label">Loan Purpose</div><select class="select-field" id="ob-purpose"><option>Refinance</option><option>Purchase</option></select></div>
-                <div class="form-group"><div class="form-label">State</div><input class="input-field" id="ob-state" placeholder="CA" value="CA"></div>
-                <div class="form-group"><div class="form-label">DTI</div><input class="input-field" id="ob-dti" placeholder="0%" value="38.4%"></div>
-                <div class="form-group"><div class="form-label">Occupancy</div><select class="select-field"><option>Primary</option><option>Investment</option></select></div>
+                <div class="form-group"><div class="form-label">County</div><input class="input-field" id="ob-county" value="Los Angeles" placeholder="County name"></div>
+                <div class="form-group"><div class="form-label">Lock Period (Days)</div><select class="select-field" id="ob-lock"><option value="30" selected>30 Days</option><option value="45">45 Days</option><option value="60">60 Days</option></select></div>
+                <div class="form-group"><div class="form-label">Loan Term</div><select class="select-field" id="ob-term"><option value="360" selected>30 Year</option><option value="180">15 Year</option><option value="240">20 Year</option></select></div>
+                <div class="form-group"><div class="form-label">Waive Escrow</div><select class="select-field" id="ob-escrow"><option value="false">No</option><option value="true">Yes</option></select></div>
               </div>
-              <div style="display:flex;gap:8px;margin-bottom:14px">
-                <button class="btn btn-gold">Pull OB Programs</button>
-                <button class="btn btn-ob">Guideline Check</button>
-                <button class="btn btn-ghost btn-sm">Reset Fields</button>
+
+              <!-- API ACTION BUTTONS -->
+              <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+                <button class="btn btn-gold" onclick="runOBQuery()" id="ob-run-btn">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2 2"/></svg>
+                  Query OB Scenario Pricing API
+                </button>
+                <button class="btn btn-ob btn-sm" onclick="runGuidelines()">Guideline Check</button>
+                <button class="btn btn-ghost btn-sm" onclick="resetOBFields()">Reset</button>
+                <div id="ob-api-status" style="margin-left:auto;font-size:0.65rem;color:var(--txt3);display:none"></div>
               </div>
-              <div style="display:flex;flex-direction:column;gap:7px">
-                <div class="action-row" style="border-left:3px solid var(--accent)">
-                  <div class="aicon" style="background:var(--accent-dim)">🏆</div>
-                  <div class="atext"><div class="atitle">30-Yr Fixed — Best Execution</div><div class="asub">Rate: 6.875% · APR: 6.94% · No-points option · UWM eligible</div></div>
-                  <span class="badge badge-yellow">Best-Ex</span>
+
+              <!-- LOADING STATE -->
+              <div id="ob-loading" style="display:none;padding:20px;text-align:center">
+                <div style="margin-bottom:10px">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" style="animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 019.5 7" stroke-linecap="round"/></svg>
                 </div>
-                <div class="action-row">
-                  <div class="aicon" style="background:rgba(255,255,255,0.05)">📊</div>
-                  <div class="atext"><div class="atitle">7/1 ARM — Jumbo Portfolio</div><div class="asub">Rate: 6.250% · APR: 7.12% · Break-even: 48 months · Good for &lt;7yr horizon</div></div>
-                  <span class="badge badge-blue">Option 2</span>
-                </div>
-                <div class="action-row">
-                  <div class="aicon" style="background:rgba(255,255,255,0.05)">💰</div>
-                  <div class="atext"><div class="atitle">30-Yr Fixed — No-Cost Refi</div><div class="asub">Rate: 7.125% · $0 closing costs · Best for short hold period</div></div>
-                  <span class="badge badge-blue">Option 3</span>
-                </div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--ob)" id="ob-loading-text">Connecting to OB PPE...</div>
+                <div style="font-size:0.65rem;color:var(--txt3);margin-top:4px" id="ob-loading-sub">Authenticating via OAuth 2.0 → POST /api/ScenarioPricing</div>
               </div>
-              <div style="margin-top:10px;display:flex;gap:8px">
-                <button class="btn btn-gold btn-sm" onclick="show('modal-tca')">Generate TCA Presentation</button>
-                <button class="btn btn-ghost btn-sm">Create Outreach Script</button>
+
+              <!-- RESULTS AREA -->
+              <div id="ob-results" style="display:flex;flex-direction:column;gap:7px">
+                <!-- populated by JS -->
+              </div>
+
+              <!-- POST-RESULTS ACTIONS -->
+              <div id="ob-post-actions" style="display:none;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
               </div>
             </div>
 
             <!-- GUIDELINE CHECKER -->
-            <div class="card">
-              <div class="card-header"><div class="card-title">Automated Guideline Checker</div><span class="badge badge-green">All Clear ✓</span></div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">Loan Limits</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ Within Limits</div><div style="font-size:0.62rem;color:var(--txt3)">$890K of $1.149M max</div></div>
-                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">DTI</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ 38.4%</div><div style="font-size:0.62rem;color:var(--txt3)">Max: 45% (AUS)</div></div>
-                <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px"><div class="form-label">Reserves</div><div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ 14 Months</div><div style="font-size:0.62rem;color:var(--txt3)">Required: 12 months</div></div>
+            <div class="card" id="ob-guidelines-card">
+              <div class="card-header"><div class="card-title">Automated Guideline Checker</div><span class="badge badge-green" id="gl-status">Ready — Run Query First</span></div>
+              <div id="gl-results" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:7px;padding:9px 11px;opacity:0.5"><div class="form-label">Loan Limits</div><div style="font-size:0.72rem;color:var(--txt3);margin-top:2px">Awaiting query...</div></div>
+                <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:7px;padding:9px 11px;opacity:0.5"><div class="form-label">DTI</div><div style="font-size:0.72rem;color:var(--txt3);margin-top:2px">Awaiting query...</div></div>
+                <div style="background:var(--bg-deep);border:1px solid var(--border2);border-radius:7px;padding:9px 11px;opacity:0.5"><div class="form-label">Reserves</div><div style="font-size:0.72rem;color:var(--txt3);margin-top:2px">Awaiting query...</div></div>
+              </div>
+            </div>
+
+            <!-- API REQUEST/RESPONSE LOG -->
+            <div class="card" style="margin-top:12px">
+              <div class="card-header">
+                <div class="card-title">API Request / Response Log</div>
+                <span style="font-size:0.6rem;color:var(--txt3);font-weight:600;background:var(--bg-deep);padding:2px 6px;border-radius:4px">For Developer Handover</span>
+              </div>
+              <div style="background:#0d1117;border-radius:7px;padding:12px 14px;font-family:'SF Mono',Consolas,monospace;font-size:0.65rem;color:#c9d1d9;line-height:1.7;max-height:180px;overflow-y:auto" id="ob-api-log">
+<span style="color:#8b949e">// OB Scenario Pricing API — Ready to query</span>
+<br><span style="color:#8b949e">// Endpoint: POST https://api.optimalblue.com/api/ScenarioPricing</span>
+<br><span style="color:#8b949e">// Auth: OAuth 2.0 Bearer Token</span>
+<br><span style="color:#8b949e">// Schema: Azure Event Grid compatible</span>
+<br><span style="color:#8b949e">// → Click "Query OB Scenario Pricing API" to execute</span>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT -->
+          <!-- RIGHT SIDEBAR -->
           <div>
             <div class="card" style="margin-bottom:12px;border-color:rgba(245,158,11,0.3)">
               <div class="card-header"><div class="card-title">⚠ Rate Lock Recommendation</div></div>
@@ -941,19 +1025,53 @@ body.light .ob-rate { background: var(--bg-hover); }
             </div>
 
             <div class="card" style="margin-bottom:12px">
-              <div class="card-header"><div class="card-title">30-Day Rate Trend</div><span class="badge badge-green">Refi Window Open</span></div>
+              <div class="card-header"><div class="card-title">30-Day Rate Trend (OBMMI)</div><span class="badge badge-green">Refi Window Open</span></div>
               <svg class="rate-chart-svg" viewBox="0 0 260 70">
                 <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fcdd06" stop-opacity="0.25"/><stop offset="100%" stop-color="#fcdd06" stop-opacity="0"/></linearGradient></defs>
                 <path d="M0,52 C18,49 36,55 56,47 C76,39 96,45 116,42 C136,39 152,49 172,41 C192,33 210,35 228,29 C240,25 252,22 260,19" fill="none" stroke="#fcdd06" stroke-width="1.8"/>
                 <path d="M0,52 C18,49 36,55 56,47 C76,39 96,45 116,42 C136,39 152,49 172,41 C192,33 210,35 228,29 C240,25 252,22 260,19 L260,70 L0,70 Z" fill="url(#rg)"/>
-                <text x="2" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">30d ago</text>
-                <text x="210" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">Today</text>
-                <text x="218" y="17" fill="#fcdd06" font-size="8.5" font-weight="700" font-family="Inter">6.875%</text>
+                <text x="2" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">30d ago: 7.000%</text>
+                <text x="195" y="68" fill="#6b7280" font-size="7.5" font-family="Inter">Today</text>
+                <text x="215" y="17" fill="#fcdd06" font-size="8.5" font-weight="700" font-family="Inter">6.847%</text>
               </svg>
+              <div style="font-size:0.6rem;color:var(--txt3);margin-top:5px">Source: OBMMI™ 30-Yr Fixed Conforming Index · Real-time observed lock data</div>
+            </div>
+
+            <!-- WEBHOOK EVENT LOG -->
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><div class="card-title">OB Webhook Events</div><span class="badge badge-ob">Azure Event Grid</span></div>
+              <div style="font-size:0.62rem;color:var(--txt3);margin-bottom:8px">Real-time events from OB → AILO via configured Notification URL</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg-deep);border-radius:5px;font-size:0.65rem">
+                  <span style="color:var(--success);font-weight:700">✓</span>
+                  <span style="color:#93c5fd;font-weight:600;width:110px">LoanDataUpdated</span>
+                  <span style="color:var(--txt3);flex:1">Williams · LoanId: 48291</span>
+                  <span style="color:var(--txt3)">2m ago</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg-deep);border-radius:5px;font-size:0.65rem">
+                  <span style="color:var(--success);font-weight:700">✓</span>
+                  <span style="color:#93c5fd;font-weight:600;width:110px">LockRequested</span>
+                  <span style="color:var(--txt3);flex:1">Williams · 7.000% · 30d</span>
+                  <span style="color:var(--txt3)">5m ago</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg-deep);border-radius:5px;font-size:0.65rem">
+                  <span style="color:var(--success);font-weight:700">✓</span>
+                  <span style="color:#93c5fd;font-weight:600;width:110px">LoanCreated</span>
+                  <span style="color:var(--txt3);flex:1">Martinez · LoanId: 48305</span>
+                  <span style="color:var(--txt3)">1h ago</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg-deep);border-radius:5px;font-size:0.65rem">
+                  <span style="color:var(--success);font-weight:700">✓</span>
+                  <span style="color:#93c5fd;font-weight:600;width:110px">ComplianceSubmit</span>
+                  <span style="color:var(--txt3);flex:1">Chen · Checklist cleared</span>
+                  <span style="color:var(--txt3)">2h ago</span>
+                </div>
+              </div>
+              <div style="margin-top:8px;font-size:0.58rem;color:var(--txt3)">Health: 100% (24h) · 98% (30d) · JWT signature validated · JWKs cached</div>
             </div>
 
             <div class="card">
-              <div class="card-header"><div class="card-title">Database Alerts</div><span class="badge badge-orange">3 Active</span></div>
+              <div class="card-header"><div class="card-title">Strike Rate Database Alerts</div><span class="badge badge-orange">3 Active</span></div>
               <div style="display:flex;flex-direction:column;gap:5px">
                 <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg-deep);border-radius:6px;cursor:pointer">
                   <div style="width:6px;height:6px;border-radius:50%;background:var(--danger);flex-shrink:0"></div>
@@ -967,7 +1085,7 @@ body.light .ob-rate { background: var(--bg-hover); }
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg-deep);border-radius:6px">
                   <div style="width:6px;height:6px;border-radius:50%;background:var(--info);flex-shrink:0"></div>
-                  <div style="font-size:0.72rem;color:var(--txt2);flex:1"><strong>Torres</strong> — 1yr close anniversary · touch</div>
+                  <div style="font-size:0.72rem;color:var(--txt2);flex:1"><strong>Torres</strong> — 1yr anniversary · touch</div>
                   <span style="font-size:0.6rem;color:var(--info);font-weight:700">TOUCH</span>
                 </div>
               </div>
@@ -1122,6 +1240,63 @@ body.light .ob-rate { background: var(--bg-hover); }
               <button class="btn btn-gold" style="font-size:0.82rem;padding:9px 20px">Submit &amp; Get Pre-Qualified 🚀</button>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ AI COMPANION CHAT ══════════ -->
+    <div id="s-companion" class="screen">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>
+          <div><div class="tb-title">AI Companion</div><div class="tb-sub">Powered by AILO · Anthropic Claude · Loan Atlas Faculty · OB Data</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge badge-green" id="companion-status"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--success);animation:pulse 2s infinite;margin-right:3px"></span>Online</span>
+          <span class="badge badge-ob">OB Connected</span>
+          <button class="btn btn-ghost btn-sm" onclick="clearChat()">Clear Chat</button>
+        </div>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-main">
+          <div class="messages-area" id="messages-area">
+            <div class="msg ai fi">
+              <div class="msg-ava">🤖</div>
+              <div>
+                <div class="msg-bubble"><strong>Good morning, Trey.</strong> I'm your AI Companion — here to help you close more loans, protect your time, and keep your pipeline moving.<br><br>Here's your snapshot:<br>• <strong>52 active files</strong> totaling $42.3M in pipeline<br>• <strong>3 urgent actions:</strong> Williams rate lock, Johnson TRID (2h left), Chen LE delivery<br>• <strong>OB shows +12bps overnight</strong> — 3 strike rate clients crossed threshold<br>• Your hourly rate is tracking <strong>$2,140</strong> (+8% above your SMART goal)<br><br>What would you like to work on?</div>
+                <div class="msg-time">AI Companion · Just now</div>
+              </div>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button class="qa" onclick="sendQuick('What are my most urgent actions right now?')">⚡ Urgent Actions</button>
+            <button class="qa" onclick="sendQuick('Draft a strike rate outreach script for Andrew Chen based on OB data')">📞 Strike Rate Script</button>
+            <button class="qa" onclick="sendQuick('What does my pipeline look like by phase?')">📊 Pipeline Summary</button>
+            <button class="qa" onclick="sendQuick('Help me prepare for my call with the Nguyen family')">🤝 Call Prep</button>
+            <button class="qa" onclick="sendQuick('Should I lock Patricia Williams at 7.00% today?')">🔒 Lock Decision</button>
+            <button class="qa" onclick="sendQuick('Build my morning plan for today')">🌅 Morning Plan</button>
+          </div>
+          <div class="input-bar">
+            <div class="input-wrap">
+              <textarea class="chat-input" id="chat-input" placeholder="Ask your AI Companion anything..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
+              <button class="send-btn" id="send-btn" onclick="sendMessage()"><svg width="14" height="14" viewBox="0 0 16 16" fill="#172135"><path d="M2.5 2l11 6-11 6V9.5L9 8 2.5 6.5z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="chat-context">
+          <div class="ctx-section"><div class="ctx-title">Active Context</div>
+            <div class="ctx-card"><div class="ctx-label">Today's Focus</div><div class="ctx-value">10 Revenue Conversations</div><div class="ctx-sub">3 logged · 7 remaining</div></div>
+            <div class="ctx-card"><div class="ctx-label">TRID Alerts</div><div class="ctx-value" style="color:var(--warning)">2 Windows Active</div><div class="ctx-sub">Johnson 3:00 PM · Chen 5:00 PM</div></div>
+            <div class="ctx-card"><div class="ctx-label">OB Market</div><div class="ctx-value">6.875% · +12bps</div><div class="ctx-sub">Refi window open · 3 strike alerts</div></div>
+          </div>
+          <div class="ctx-section"><div class="ctx-title">Priority Files</div>
+            <div class="ctx-pipe-item" onclick="sendQuick('Tell me about the Patricia Williams rate lock situation')"><div class="ctx-dot" style="background:var(--danger)"></div><div><div class="ctx-name">Williams · $950K</div><div class="ctx-step">Step 9 — Rate Lock ⚠</div></div></div>
+            <div class="ctx-pipe-item" onclick="sendQuick('TRID status on the Johnson file?')"><div class="ctx-dot" style="background:var(--warning)"></div><div><div class="ctx-name">Johnson · $1.25M</div><div class="ctx-step">Step 3 — TRID ⏱</div></div></div>
+            <div class="ctx-pipe-item" onclick="sendQuick('Help with the Chen TCA')"><div class="ctx-dot" style="background:var(--warning)"></div><div><div class="ctx-name">Chen · $890K</div><div class="ctx-step">Step 4 — LE Due</div></div></div>
+            <div class="ctx-pipe-item" onclick="sendQuick('David Martinez new lead — prep me for our call')"><div class="ctx-dot" style="background:var(--info)"></div><div><div class="ctx-name">Martinez · $785K</div><div class="ctx-step">Step 1 — New Lead</div></div></div>
+            <div class="ctx-pipe-item" onclick="sendQuick('Andrew Chen strike rate refi script')"><div class="ctx-dot" style="background:#f97316"></div><div><div class="ctx-name">A. Chen · $845K</div><div class="ctx-step">Step 14 — Strike 🔥</div></div></div>
+          </div>
+          <div class="ctx-section"><div class="ctx-title">Capabilities</div><div style="font-size:.68rem;color:var(--txt3);line-height:1.7">✦ Pipeline analysis<br>✦ OB rate lookups & TCA<br>✦ Call scripts & objections<br>✦ TRID monitoring<br>✦ Strike rate outreach<br>✦ Schedule optimization<br>✦ Client comms drafting</div></div>
         </div>
       </div>
     </div>
@@ -1455,18 +1630,235 @@ function startTRID() {
 
 // OB AUTOFILL
 const BORROWERS = {
-  chen: { amount:'$890,000', type:'SFR', ltv:'72%', fico:'762', purpose:'Refinance', state:'CA', dti:'38.4%' },
-  williams: { amount:'$950,000', type:'SFR', ltv:'80%', fico:'748', purpose:'Purchase', state:'CA', dti:'41.2%' },
-  nguyen: { amount:'$620,000', type:'SFR', ltv:'85%', fico:'731', purpose:'Purchase', state:'CA', dti:'36.8%' },
-  martinez: { amount:'$785,000', type:'SFR', ltv:'78%', fico:'755', purpose:'Purchase', state:'CA', dti:'39.1%' },
+  chen: { amount:'890000', type:'SingleFamily', ltv:'72', fico:'762', purpose:'Refinance', state:'CA', dti:'38.4' },
+  williams: { amount:'950000', type:'SingleFamily', ltv:'80', fico:'748', purpose:'Purchase', state:'CA', dti:'41.2' },
+  nguyen: { amount:'620000', type:'SingleFamily', ltv:'85', fico:'731', purpose:'Purchase', state:'CA', dti:'36.8' },
+  martinez: { amount:'785000', type:'SingleFamily', ltv:'78', fico:'755', purpose:'Purchase', state:'CA', dti:'39.1' },
 };
 function autofillBorrower(val) {
   if (!val) return;
   const b = BORROWERS[val];
   if (!b) return;
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  set('ob-amount', b.amount); set('ob-ltv', b.ltv); set('ob-fico', b.fico); set('ob-state', b.state); set('ob-dti', b.dti);
+  set('ob-amount', b.amount.replace(/[$,]/g,'')); set('ob-ltv', b.ltv.replace('%','')); set('ob-fico', b.fico); set('ob-state', b.state); set('ob-dti', b.dti.replace('%',''));
   document.getElementById('ob-purpose').value = b.purpose;
+}
+
+// ── OB SCENARIO PRICING API SIMULATION ENGINE ──
+const OB_INVESTORS = ['United Wholesale Mortgage','Pennymac','Freedom Mortgage','Mr. Cooper','Chase Correspondent','Wells Fargo Funding','Flagstar Bank','Rocket Pro TPO','AmeriHome Mortgage','NewRez'];
+const OB_PRODUCT_TYPES = [
+  { name:'30-Year Fixed — Conforming', term:360, type:'Fixed', baseRate:6.875, apr:6.94, llpa:-0.125, bestex:true },
+  { name:'30-Year Fixed — High Balance', term:360, type:'Fixed', baseRate:6.937, apr:7.01, llpa:-0.075, bestex:false },
+  { name:'15-Year Fixed — Conforming', term:180, type:'Fixed', baseRate:6.125, apr:6.22, llpa:-0.050, bestex:false },
+  { name:'7/1 ARM — Jumbo Portfolio', term:360, type:'ARM', baseRate:6.250, apr:7.12, llpa:0.000, bestex:false },
+  { name:'5/1 ARM — Conforming', term:360, type:'ARM', baseRate:6.125, apr:7.28, llpa:0.050, bestex:false },
+  { name:'30-Year Fixed — FHA', term:360, type:'FHA', baseRate:6.375, apr:7.15, llpa:0.000, bestex:false },
+  { name:'30-Year Fixed — VA', term:360, type:'VA', baseRate:6.250, apr:6.48, llpa:0.000, bestex:false },
+  { name:'30-Year Fixed — No-Cost Option', term:360, type:'Fixed', baseRate:7.125, apr:7.13, llpa:0.250, bestex:false },
+];
+
+function computeOBResults(amount, fico, ltv, purpose) {
+  const amt = parseFloat(amount) || 890000;
+  const f = parseFloat(fico) || 762;
+  const l = parseFloat(ltv) || 72;
+  // LLPA adjustments based on FICO and LTV
+  let llpaAdj = 0;
+  if (f < 700) llpaAdj += 0.375;
+  else if (f < 720) llpaAdj += 0.250;
+  else if (f < 740) llpaAdj += 0.125;
+  if (l > 80) llpaAdj += 0.250;
+  else if (l > 75) llpaAdj += 0.125;
+  if (purpose === 'CashOut') llpaAdj += 0.375;
+  else if (purpose === 'Refinance') llpaAdj += 0.125;
+  // Generate results
+  return OB_PRODUCT_TYPES.map((p,i) => {
+    const rate = Math.round((p.baseRate + llpaAdj + p.llpa) * 1000) / 1000;
+    const apr = Math.round((rate + 0.06 + Math.random()*0.04) * 1000) / 1000;
+    const monthlyRate = rate / 100 / 12;
+    const n = p.term;
+    const payment = Math.round(amt * (monthlyRate * Math.pow(1+monthlyRate,n)) / (Math.pow(1+monthlyRate,n)-1));
+    const investor = OB_INVESTORS[Math.floor(Math.random()*OB_INVESTORS.length)];
+    const price = Math.round((100 - (rate - 6.5) * 1.5 + Math.random()*0.3) * 1000) / 1000;
+    const eligible = !(p.type === 'FHA' && amt > 726200) && !(p.type === 'VA' && purpose === 'CashOut' && l > 90);
+    return {
+      ...p, rate, apr, payment, investor, price, eligible,
+      llpaTotal: Math.round((llpaAdj + p.llpa) * 1000) / 1000,
+      loanAmount: amt
+    };
+  }).filter(p => p.eligible).sort((a,b) => a.rate - b.rate);
+}
+
+function runOBQuery() {
+  const loading = document.getElementById('ob-loading');
+  const results = document.getElementById('ob-results');
+  const status = document.getElementById('ob-api-status');
+  const log = document.getElementById('ob-api-log');
+  const btn = document.getElementById('ob-run-btn');
+  const postActions = document.getElementById('ob-post-actions');
+
+  // Get form values
+  const amount = document.getElementById('ob-amount').value;
+  const fico = document.getElementById('ob-fico').value;
+  const ltv = document.getElementById('ob-ltv').value;
+  const purpose = document.getElementById('ob-purpose').value;
+  const state = document.getElementById('ob-state').value;
+  const propType = document.getElementById('ob-type').value;
+  const dti = document.getElementById('ob-dti').value;
+  const occ = document.getElementById('ob-occ').value;
+  const county = document.getElementById('ob-county').value;
+  const lockDays = document.getElementById('ob-lock').value;
+  const term = document.getElementById('ob-term').value;
+
+  // Show loading
+  results.innerHTML = '';
+  postActions.style.display = 'none';
+  loading.style.display = 'block';
+  btn.disabled = true;
+  btn.style.opacity = '0.5';
+  status.style.display = 'inline';
+  status.innerHTML = '<span style="color:#2563eb">⟳ Querying OB PPE...</span>';
+
+  const reqBody = { LoanAmount:amount, CreditScore:fico, LTV:ltv, LoanPurpose:purpose, PropertyState:state, PropertyType:propType, DTI:dti, Occupancy:occ, County:county, LockPeriod:lockDays, LoanTerm:term };
+
+  // Write to API log
+  const ts = new Date().toISOString();
+  log.innerHTML = `<span style="color:#79c0ff">// ${ts}</span>
+<br><span style="color:#ffa657">POST</span> <span style="color:#a5d6ff">https://api.optimalblue.com/api/ScenarioPricing</span>
+<br><span style="color:#8b949e">Authorization: Bearer &lt;OAuth2_Token&gt;</span>
+<br><span style="color:#8b949e">Content-Type: application/json</span>
+<br>
+<br><span style="color:#c9d1d9">${JSON.stringify(reqBody, null, 2).replace(/\n/g,'<br>').replace(/ /g,'&nbsp;')}</span>
+<br>
+<br><span style="color:#ffa657">⟳ Awaiting response...</span>`;
+
+  // Simulate API stages
+  const loadingText = document.getElementById('ob-loading-text');
+  const loadingSub = document.getElementById('ob-loading-sub');
+
+  setTimeout(() => {
+    loadingText.textContent = 'Authenticating...';
+    loadingSub.textContent = 'OAuth 2.0 token exchange → Bearer token acquired';
+  }, 400);
+
+  setTimeout(() => {
+    loadingText.textContent = 'Querying PPE Engine...';
+    loadingSub.textContent = 'POST /api/ScenarioPricing → Evaluating ' + OB_INVESTORS.length + ' investors, ' + OB_PRODUCT_TYPES.length + ' products';
+  }, 900);
+
+  setTimeout(() => {
+    loadingText.textContent = 'Computing BESTX™...';
+    loadingSub.textContent = 'Running LLPA adjustments · Applying margin rules · Filtering eligible products';
+  }, 1600);
+
+  setTimeout(() => {
+    loadingText.textContent = 'Rendering results...';
+    loadingSub.textContent = 'Response 200 OK · Products returned · BESTX™ identified';
+  }, 2200);
+
+  // Render results
+  setTimeout(() => {
+    loading.style.display = 'none';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    status.innerHTML = '<span style="color:var(--success)">✓ 200 OK · ' + new Date().toLocaleTimeString() + '</span>';
+
+    const obResults = computeOBResults(amount, fico, ltv, purpose);
+
+    // Add response to log
+    const resPreview = obResults.slice(0,3).map(r => `  { product:"${r.name}", rate:${r.rate}, price:${r.price}, investor:"${r.investor}" }`).join(',\n');
+    log.innerHTML += `<br><br><span style="color:#3fb950">✓ 200 OK</span> <span style="color:#8b949e">(${obResults.length} eligible products, ${2400 + Math.floor(Math.random()*300)}ms)</span>
+<br><span style="color:#c9d1d9">{</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;"bestExecution": "${obResults[0]?.name}",</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;"bestExRate": ${obResults[0]?.rate},</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;"totalEligible": ${obResults.length},</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;"totalIneligible": ${OB_PRODUCT_TYPES.length - obResults.length},</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;"products": [</span>
+<br><span style="color:#c9d1d9">${resPreview.replace(/\n/g,'<br>').replace(/ /g,'&nbsp;')}</span>
+<br><span style="color:#c9d1d9">&nbsp;&nbsp;]</span>
+<br><span style="color:#c9d1d9">}</span>`;
+
+    // Render product cards
+    results.innerHTML = obResults.map((r, i) => `
+      <div class="action-row fi" style="${i===0?'border-left:3px solid var(--accent)':'border-left:3px solid transparent'};animation-delay:${i*0.06}s">
+        <div class="aicon" style="background:${i===0?'var(--accent-dim)':'rgba(255,255,255,0.05)'}">
+          ${i===0?'🏆':i<3?'📊':'📋'}
+        </div>
+        <div class="atext">
+          <div class="atitle">${r.name}</div>
+          <div class="asub">
+            Rate: <strong>${r.rate}%</strong> · APR: ${r.apr}% · Price: ${r.price} · LLPA: ${r.llpaTotal >= 0 ? '+':''}${r.llpaTotal}
+            <br>Payment: <strong>$${r.payment.toLocaleString()}/mo</strong> · Investor: ${r.investor} · Lock: ${lockDays}d
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <span class="badge ${i===0?'badge-yellow':'badge-blue'}">${i===0?'BESTX™':'Option '+(i+1)}</span>
+          <div style="font-size:1rem;font-weight:800;color:var(--txt);margin-top:3px">${r.rate}%</div>
+          <div style="font-size:0.62rem;color:var(--txt3)">$${r.payment.toLocaleString()}/mo</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Post-action buttons
+    postActions.style.display = 'flex';
+    postActions.innerHTML = `
+      <button class="btn btn-gold btn-sm" onclick="show('modal-tca')">Generate TCA from OB Results</button>
+      <button class="btn btn-ob btn-sm">Create Lock Request</button>
+      <button class="btn btn-ghost btn-sm">Generate Outreach Script</button>
+      <button class="btn btn-ghost btn-sm">Export to Encompass</button>
+      <span style="font-size:0.62rem;color:var(--txt3);margin-left:auto;align-self:center">${obResults.length} eligible · ${OB_PRODUCT_TYPES.length - obResults.length} ineligible · BESTX™: ${obResults[0]?.rate}%</span>
+    `;
+  }, 2600);
+}
+
+function runGuidelines() {
+  const glStatus = document.getElementById('gl-status');
+  const glResults = document.getElementById('gl-results');
+  const amt = parseFloat(document.getElementById('ob-amount').value) || 890000;
+  const dti = parseFloat(document.getElementById('ob-dti').value) || 38.4;
+  const ltv = parseFloat(document.getElementById('ob-ltv').value) || 72;
+
+  glStatus.textContent = 'Checking...';
+  glStatus.className = 'badge badge-trid';
+  glResults.style.opacity = '0.5';
+
+  setTimeout(() => {
+    const loanLimitOk = amt <= 1149825;
+    const dtiOk = dti <= 45;
+    const reserveMonths = Math.max(6, Math.round(24 - ltv * 0.12));
+    const reserveOk = reserveMonths <= 18;
+
+    glStatus.textContent = (loanLimitOk && dtiOk) ? 'All Clear ✓' : 'Issues Found ⚠';
+    glStatus.className = (loanLimitOk && dtiOk) ? 'badge badge-green' : 'badge badge-red';
+    glResults.style.opacity = '1';
+
+    glResults.innerHTML = `
+      <div style="background:var(--bg-deep);border:1px solid ${loanLimitOk?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.3)'};border-radius:7px;padding:9px 11px">
+        <div class="form-label">Conforming Loan Limits (${document.getElementById('ob-county').value} County)</div>
+        <div style="font-size:0.78rem;font-weight:700;color:${loanLimitOk?'var(--success)':'var(--danger)'};margin-top:2px">${loanLimitOk?'✓ Within Limits':'✕ Exceeds Limit'}</div>
+        <div style="font-size:0.62rem;color:var(--txt3)">$${(amt/1000).toFixed(0)}K of $1,149,825 max (2026 high-cost)</div>
+      </div>
+      <div style="background:var(--bg-deep);border:1px solid ${dtiOk?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.3)'};border-radius:7px;padding:9px 11px">
+        <div class="form-label">Debt-to-Income Ratio</div>
+        <div style="font-size:0.78rem;font-weight:700;color:${dtiOk?'var(--success)':'var(--danger)'};margin-top:2px">${dtiOk?'✓':''} ${dti}%</div>
+        <div style="font-size:0.62rem;color:var(--txt3)">Max: 45% (AUS) / 50% (compensating)</div>
+      </div>
+      <div style="background:var(--bg-deep);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:9px 11px">
+        <div class="form-label">Reserve Requirements</div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:2px">✓ ${reserveMonths} Months Required</div>
+        <div style="font-size:0.62rem;color:var(--txt3)">Based on LTV ${ltv}% · High-balance adj.</div>
+      </div>
+    `;
+  }, 800);
+}
+
+function resetOBFields() {
+  ['ob-amount','ob-ltv','ob-fico','ob-dti','ob-county'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('ob-results').innerHTML = '';
+  document.getElementById('ob-post-actions').style.display = 'none';
+  document.getElementById('ob-api-status').style.display = 'none';
 }
 
 // POS
@@ -1488,6 +1880,108 @@ function selOption(el) {
   el.classList.add('sel');
 }
 function togglePosCheck(id) { document.getElementById(id).classList.toggle('checked'); }
+
+// ═══ AI COMPANION CHAT ═══
+const SYSTEM_PROMPT = `You are the AILO AI Companion for mortgage Loan Originators. You work for Trey Braheem. Voice: Professional, direct, motivational — Tim Braheem meets Josh Mettle. Never say "as an AI."
+
+CONTEXT: LO: Trey Braheem, Los Angeles. Pipeline: 52 files, $42.3M. Hourly Rate: $2,140/hr (+8% SMART goal). YTD: 42/80 loans. Target today: 10 conversations (3 done).
+
+URGENT: 1) Williams $950K — Rate lock, OB says LOCK 7.000% 78% confidence. 2) Johnson $1.25M — TRID 3:00PM. 3) Chen $890K — LE by 5:00PM, 3 OB programs ready.
+
+KEY FILES: Martinez $785K new lead Step 1. Nguyen $620K Step 2 first-time buyers. Thompson $675K Step 7. Andrew Chen $845K Step 14 strike rate -0.625%.
+
+OB: 30-Yr Fixed 6.875%, MBS +12bps, refi open. Strike alerts: A.Chen -0.625%, Park -0.375%, Liu -0.250%.
+
+Keep responses 2-4 paragraphs. Reference specific names, dollars, rates. For rate locks: ALWAYS note LO approval required (NMLS).`;
+
+let chatHistory = [];
+let isSending = false;
+
+function addMsg(role, content) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + role + ' fi';
+  const t = new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const formatted = content.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n- /g,'<br>• ').replace(/\n\d+\. /g,m=>'<br>'+m.trim()+' ').replace(/\n/g,'<br>');
+  if (role === 'ai') {
+    el.innerHTML = '<div class="msg-ava">🤖</div><div><div class="msg-bubble">'+formatted+'</div><div class="msg-time">AI Companion · '+t+'</div></div>';
+  } else {
+    el.innerHTML = '<div class="msg-ava">TB</div><div><div class="msg-bubble">'+content+'</div><div class="msg-time">'+t+'</div></div>';
+  }
+  document.getElementById('messages-area').appendChild(el);
+  const ma = document.getElementById('messages-area');
+  setTimeout(()=>ma.scrollTop=ma.scrollHeight,50);
+}
+
+function sendQuick(text) {
+  if (document.getElementById('s-companion').classList.contains('active')) {
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+  } else {
+    go('companion');
+    setTimeout(() => { document.getElementById('chat-input').value = text; sendMessage(); }, 300);
+  }
+}
+
+async function sendMessage() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if (!text || isSending) return;
+  inp.value = ''; inp.style.height = 'auto';
+  addMsg('user', text);
+  chatHistory.push({role:'user',content:text});
+  isSending = true;
+  document.getElementById('send-btn').disabled = true;
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'msg ai fi'; typing.id = 'typing-ind';
+  typing.innerHTML = '<div class="msg-ava">🤖</div><div><div class="msg-bubble"><div class="typing-ind"><div class="td"></div><div class="td"></div><div class="td"></div></div></div></div>';
+  document.getElementById('messages-area').appendChild(typing);
+  const ma = document.getElementById('messages-area');
+  ma.scrollTop = ma.scrollHeight;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM_PROMPT,messages:chatHistory.slice(-10)})
+    });
+    const ti = document.getElementById('typing-ind'); if(ti) ti.remove();
+    if (!resp.ok) throw new Error('API '+resp.status);
+    const data = await resp.json();
+    const reply = data.content.map(c=>c.text||'').join('');
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('ai', reply);
+  } catch(e) {
+    const ti = document.getElementById('typing-ind'); if(ti) ti.remove();
+    const reply = getMockReply(text);
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('ai', reply);
+  }
+  isSending = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+function getMockReply(q) {
+  const lq = q.toLowerCase();
+  if (lq.includes('urgent')||lq.includes('action')) return '**Three items need your attention right now:**\n\n1. **Patricia Williams — Rate Lock ($950K)** — OB recommends LOCK NOW at 7.000% with 78% confidence. MBS +12bps. Cost of waiting: ~$1,200. Licensed action — needs your explicit approval.\n\n2. **Johnson Refi — TRID Window ($1.25M)** — LE deadline is **3:00 PM today**. 8/10 docs uploaded. I\'ve prepared the LE for your review.\n\n3. **Maria Chen — LE Due ($890K)** — Deadline **5:00 PM**. OB pulled 3 programs: 30-yr Fixed 6.875%, 7/1 ARM 6.250%, no-cost 7.125%. TCA and video script ready.\n\nHandle Williams first — that lock decision is worth $1,200 in avoided risk. All three can be done in under 20 minutes.';
+  if (lq.includes('strike')&&lq.includes('script')||lq.includes('andrew chen')) return 'Here\'s your strike rate script for **Andrew & Mei Chen**, built from OB data:\n\n*"Hey Andrew, it\'s Trey. I\'ve been watching your loan and rates just hit the number I\'ve been waiting for. Quick question — what would **$487 more in your pocket every month** mean for you and Mei?"*\n\n*(pause — let them respond)*\n\n*"That\'s exactly what a refinance does at today\'s **6.250%**. You\'re at 6.875% currently — that\'s **$174,000** back over the life of your loan. I just need 15 minutes this week. When works?"*\n\n**OB data:** 6.875% → 6.250% · Balance $812,500 · LTV 68% · 28yr remaining.';
+  if (lq.includes('pipeline')||lq.includes('phase')) return '**Your pipeline by phase:**\n\n- **Phase 1 — Intake:** 14 files ($9.2M) — 2 TRID issues\n- **Phase 2 — Loan Options:** 11 files ($7.8M) — 1 LE due today\n- **Phase 3 — Processing:** 15 files ($12.1M) — 1 lock approval\n- **Phase 4 — Closing:** 8 files ($8.4M) — On track\n- **Phase 5 — Post-Close:** 4 files ($4.8M) — 3 refi opps\n\n**Total: 52 files · $42.3M.** At your current close rate, projecting **7 fundings this month** → hourly rate at **$2,280**. The highest-leverage action right now is clearing those 3 urgent items — that alone moves $3.09M forward.';
+  if (lq.includes('nguyen')||lq.includes('call prep')) return '**Call Prep — Kim & Linh Nguyen ($620K purchase, Pasadena)**\n\n- **Profile:** First-time buyers, dual income, FICO 731, pre-qualified to $680K\n- **ECOA:** Clear ✓\n- **OB Programs:** Best-ex ~7.000% (731 FICO LLPA). ARM at 6.375% if open to it.\n- **Hot Button:** Mrs. Nguyen mentioned starting a family\n\n**Coaching angle:** Lead with the life question. *"Tell me about what this home means for your family over the next 5 years."* Then transition to the TCA. The family budget overlay resonated with similar clients.';
+  if (lq.includes('lock')&&lq.includes('williams')) return '**Rate Lock — Patricia Williams ($950K)**\n\nOB recommends **LOCK NOW at 7.000%** on 30-day lock.\n\n- **Confidence:** 78% based on MBS positioning and fed trajectory\n- **MBS Today:** +12bps (favorable)\n- **Cost of floating:** ~$1,200 if rates reverse\n- **Investor:** UWM confirmed eligible\n\nThe math favors locking. Fed meeting next week is a risk event. The +12bps gives you favorable entry.\n\n⚠ **This is a licensed action (NMLS).** I cannot execute without your explicit approval.';
+  if (lq.includes('morning')||lq.includes('plan')) return '**Your optimized day:**\n\n**6:30–7:15** Pre-Game — Review brief, confirm calls\n**7:15–11:00** Prime Time ⭐ — 10 conversations: strike calls, referral partners, Martinez prep\n**11:00–12:00** Pipeline ⚠ — Johnson LE (TRID 3PM), Chen TCA, Williams lock\n**12:00–1:00** Protected Lunch 🌿\n**1:00–3:00** Client calls — Nguyen TCA walkthrough, Martinez intake\n**3:00–4:00** Strategic — Corp HR referral, Realtor re-engagement\n**4:00–5:00** Wind-down + EOD check-in\n\nThis protects Prime Time, handles all 3 compliance items, and targets 10 conversations.';
+  return 'Based on your pipeline of **52 files ($42.3M)** and OB data at **6.875%** with +12bps favorable movement — your three highest-leverage actions are the Williams lock, Johnson TRID, and Chen LE delivery. Clearing those moves $3.09M forward.\n\nWant me to drill into a specific file, draft a client communication, or pull OB pricing?';
+}
+
+function clearChat() {
+  chatHistory = [];
+  document.getElementById('messages-area').innerHTML = '';
+  addMsg('ai', '**Chat cleared.** I\'m ready — what would you like to work on? You have **52 files** and **3 urgent actions** pending.');
+}
+
+// Auto-resize chat textarea
+document.getElementById('chat-input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
 
 // INIT
 go('pipeline');
